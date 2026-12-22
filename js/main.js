@@ -5,7 +5,7 @@
 (() => {
   'use strict';
 
-  const SERVER_IP = '***';
+  const SERVER_IP = 'play.novomc.fun';
   const VOTE_STORAGE_KEY = 'novomc_votes_v1';
 
   /* ---------- Toast Notification ---------- */
