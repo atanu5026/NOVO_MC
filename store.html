@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Store — NOVO MC</title>
+  <meta name="description" content="Browse ranks and crate keys on the official NOVO MC store (play.novomc.fun).">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" type="image/png" href="assets/novomc-n.png">
+  <link rel="apple-touch-icon" href="assets/novomc-n.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <!-- Ambient Jet-Black & Light-Blue Neon Backdrop -->
+  <div class="ambient-layer" aria-hidden="true">
+    <div class="ambient-grid"></div>
+    <div class="ambient-orb orb-1"></div>
+    <div class="ambient-orb orb-2"></div>
+    <div class="ambient-orb orb-3"></div>
+    <canvas id="particles-canvas"></canvas>
+  </div>
+
+  <!-- Floating Glass Navbar -->
+  <header class="navbar-wrap">
+    <nav class="navbar" id="navbar" aria-label="Primary navigation">
+      <a href="index.html" class="nav-brand" aria-label="NOVO MC Home">
+        <img src="assets/novomc-n.png" alt="NOVO MC" class="nav-brand-img">
+        <span class="nav-brand-text">NOVO <span>MC</span></span>
+      </a>
+
+      <ul class="nav-links">
+        <li>
+          <a href="index.html" class="nav-link nav-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+              <polyline points="9 22 9 12 15 12 15 22"/>
+            </svg>
+            HOME
+          </a>
+        </li>
+        <li>
+          <a href="store.html" class="nav-link nav-btn active">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+              <line x1="3" y1="6" x2="21" y2="6"/>
+              <path d="M16 10a4 4 0 0 1-8 0"/>
+            </svg>
+            STORE
+          </a>
+        </li>
+        <li>
+          <a href="vote.html" class="nav-link nav-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+            </svg>
+            VOTE
+          </a>
+        </li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="index.html#join" class="btn btn-primary btn-sm">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="5 3 19 12 5 21 5 3"/>
+          </svg>
+          Join Us!
+        </a>
+        <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="3" y1="7" x2="21" y2="7"/>
+            <line x1="3" y1="12" x2="21" y2="12"/>
+            <line x1="3" y1="17" x2="21" y2="17"/>
+          </svg>
+        </button>
+      </div>
+    </nav>
+
+    <div class="mobile-menu" id="mobile-menu" aria-label="Mobile navigation">
+      <a href="index.html" class="nav-link nav-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+          <polyline points="9 22 9 12 15 12 15 22"/>
+        </svg>
+        HOME
+      </a>
+      <a href="store.html" class="nav-link nav-btn active">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+          <line x1="3" y1="6" x2="21" y2="6"/>
+          <path d="M16 10a4 4 0 0 1-8 0"/>
+        </svg>
+        STORE
+      </a>
+      <a href="vote.html" class="nav-link nav-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+        </svg>
+        VOTE
+      </a>
+      <a href="index.html#join" class="btn btn-primary">Join Us!</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Store Categories: Ranks (Left) & Crates (Right) -->
+    <section class="section store-direct-section" id="store-categories">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow"><span class="dot"></span> Store Categories</span>
+          <h2 class="section-title">Ranks &amp; <span class="accent">Crates</span></h2>
+          <p class="section-subtitle">
+            Hover over a card to preview its aura. All purchases directly support server hosting and new content.
+          </p>
+        </div>
+
+        <div class="store-grid">
+          <!-- Left Column: RANKS (Red on hover, permanent on mobile) -->
+          <article class="glass-card store-card store-card-ranks reveal">
+            <canvas class="card-particles" data-particles="red" aria-hidden="true"></canvas>
+            <div class="card-shimmer red-shimmer" aria-hidden="true"></div>
+            <div class="card-glow-bottom red-glow-bottom" aria-hidden="true"></div>
+
+            <div class="store-card-head">
+              <span class="store-badge store-badge-red">⚔️ Server Ranks</span>
+              <h3 class="store-title store-title-red">RANKS</h3>
+              <p class="store-desc">Unlock permanent prefixes, extra homes, /hat, /nick, priority queue, and exclusive kits.</p>
+            </div>
+
+            <ul class="store-items store-bundles">
+              <li class="store-item store-bundle">
+                <button type="button" class="store-bundle-trigger" aria-expanded="false">
+                  <div>
+                    <span class="store-item-name">NOVO+</span>
+                    <span class="store-item-meta">Netherite Gear • 3 Totems • 16 Gapples</span>
+                  </div>
+                  <div class="store-bundle-right">
+                    <span class="store-item-price">₹150 /month</span>
+                    <svg class="store-bundle-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polyline points="6 9 12 15 18 9"/>
+                    </svg>
+                  </div>
+                </button>
+                <div class="store-bundle-panel" aria-hidden="true">
+                  <div class="store-bundle-inner">
+                    <ul class="store-bundle-list">
+                      <li>Netherite Helmet (Protection IV, Unbreaking III, Respiration III)</li>
+                      <li>Netherite Chestplate (Protection IV, Unbreaking III, Mending, Thorns III)</li>
+                      <li>Netherite Leggings (Protection IV, Unbreaking III, Mending)</li>
+                      <li>Netherite Boots (Protection IV, Unbreaking III, Depth Strider III)</li>
+                      <li>Netherite Sword (Sharpness V, Sweeping Edge III, Unbreaking III, Mending)</li>
+                      <li>Netherite Pickaxe (Efficiency V, Fortune III, Unbreaking III, Mending)</li>
+                      <li>Netherite Axe (Efficiency V, Fortune III, Unbreaking III)</li>
+                      <li>Netherite Shovel (Efficiency V, Fortune III, Unbreaking III)</li>
+                      <li>Golden Apple × 16 • Ender Pearl × 16 • Totem of Undying × 3</li>
+                      <li>Cooked Beef × 64 • Obsidian × 64 • Diamonds × 32</li>
+                    </ul>
+                  </div>
+                </div>
+              </li>
+
+              <li class="store-item store-bundle">
+                <button type="button" class="store-bundle-trigger" aria-expanded="false">
+                  <div>
+                    <span class="store-item-name">VOID</span>
+                    <span class="store-item-meta">Netherite Gear • 2 Totems • 12 Gapples</span>
+                  </div>
+                  <div class="store-bundle-right">
+                    <span class="store-item-price">₹100 /month</span>
+                    <svg class="store-bundle-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polyline points="6 9 12 15 18 9"/>
+                    </svg>
+                  </div>
+                </button>
+                <div class="store-bundle-panel" aria-hidden="true">
+                  <div class="store-bundle-inner">
+                    <ul class="store-bundle-list">
+                      <li>Netherite Helmet (Protection IV, Unbreaking III, Respiration III)</li>
+                      <li>Netherite Chestplate (Protection IV, Unbreaking III, Mending, Thorns III)</li>
+                      <li>Netherite Leggings (Protection IV, Unbreaking III, Mending)</li>
+                      <li>Netherite Boots (Protection IV, Unbreaking III, Feather Falling IV, Depth Strider III)</li>
+                      <li>Netherite Sword (Sharpness V, Sweeping Edge III, Unbreaking III, Mending)</li>
+                      <li>Netherite Pickaxe (Efficiency V, Fortune III, Unbreaking III, Mending)</li>
+                      <li>Netherite Axe (Efficiency V, Fortune III, Unbreaking III)</li>
+                      <li>Netherite Shovel (Efficiency V, Fortune III, Unbreaking III)</li>
+                      <li>Golden Apple × 12 • Ender Pearl × 12 • Totem of Undying × 2</li>
+                      <li>Cooked Beef × 64 • Diamonds × 16</li>
+                    </ul>
+                  </div>
+                </div>
+              </li>
+
+              <li class="store-item store-bundle">
+                <button type="button" class="store-bundle-trigger" aria-expanded="false">
+                  <div>
+                    <span class="store-item-name">MYTHIC</span>
+                    <span class="store-item-meta">Max Diamond Gear • 1 Totem • 8 Gapples</span>
+                  </div>
+                  <div class="store-bundle-right">
+                    <span class="store-item-price">₹80 /month</span>
+                    <svg class="store-bundle-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polyline points="6 9 12 15 18 9"/>
+                    </svg>
+                  </div>
+                </button>
+                <div class="store-bundle-panel" aria-hidden="true">
+                  <div class="store-bundle-inner">
+                    <ul class="store-bundle-list">
+                      <li>Diamond Helmet (Protection IV, Unbreaking III, Mending, Respiration III)</li>
+                      <li>Diamond Chestplate (Protection IV, Unbreaking III, Mending, Thorns III)</li>
+                      <li>Diamond Leggings (Protection IV, Unbreaking III, Mending)</li>
+                      <li>Diamond Boots (Protection IV, Unbreaking III, Feather Falling IV, Depth Strider III)</li>
+                      <li>Diamond Sword (Sharpness V, Sweeping Edge III, Unbreaking III, Mending)</li>
+                      <li>Diamond Pickaxe (Efficiency V, Fortune III, Unbreaking III)</li>
+                      <li>Diamond Axe (Efficiency V, Fortune III, Unbreaking III)</li>
+                      <li>Diamond Shovel (Efficiency V, Fortune III, Unbreaking III)</li>
+                      <li>Golden Apple × 8 • Ender Pearl × 10 • Totem of Undying × 1</li>
+                      <li>Cooked Beef × 64 • Diamonds × 8</li>
+                    </ul>
+                  </div>
+                </div>
+              </li>
+
+              <li class="store-item store-bundle">
+                <button type="button" class="store-bundle-trigger" aria-expanded="false">
+                  <div>
+                    <span class="store-item-name">VIP</span>
+                    <span class="store-item-meta">Diamond Gear • Shield • 5 Gapples</span>
+                  </div>
+                  <div class="store-bundle-right">
+                    <span class="store-item-price">₹50 /month</span>
+                    <svg class="store-bundle-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polyline points="6 9 12 15 18 9"/>
+                    </svg>
+                  </div>
+                </button>
+                <div class="store-bundle-panel" aria-hidden="true">
+                  <div class="store-bundle-inner">
+                    <ul class="store-bundle-list">
+                      <li>Diamond Helmet (Protection II, Unbreaking III)</li>
+                      <li>Diamond Chestplate (Protection II, Unbreaking III)</li>
+                      <li>Diamond Leggings (Protection II, Unbreaking III)</li>
+                      <li>Diamond Boots (Protection II, Unbreaking III)</li>
+                      <li>Diamond Sword (Sharpness III, Unbreaking III)</li>
+                      <li>Diamond Pickaxe (Efficiency III, Unbreaking III)</li>
+                      <li>Shield • Golden Apple × 5 • Ender Pearl × 8</li>
+                      <li>Cooked Beef × 32 • Iron Ingots × 16</li>
+                    </ul>
+                  </div>
+                </div>
+              </li>
+
+              <li class="store-item store-bundle">
+                <button type="button" class="store-bundle-trigger" aria-expanded="false">
+                  <div>
+                    <span class="store-item-name">ORION</span>
+                    <span class="store-item-meta">Full Iron Gear • Shield • 3 Gapples</span>
+                  </div>
+                  <div class="store-bundle-right">
+                    <span class="store-item-price">₹40 /month</span>
+                    <svg class="store-bundle-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polyline points="6 9 12 15 18 9"/>
+                    </svg>
+                  </div>
+                </button>
+                <div class="store-bundle-panel" aria-hidden="true">
+                  <div class="store-bundle-inner">
+                    <ul class="store-bundle-list">
+                      <li>Iron Helmet • Iron Chestplate • Iron Leggings • Iron Boots</li>
+                      <li>Iron Sword • Iron Pickaxe • Iron Axe • Iron Shovel</li>
+                      <li>Shield • Golden Apple × 3 • Ender Pearl × 4</li>
+                      <li>Cooked Beef × 32 • Iron Ingots × 8</li>
+                    </ul>
+                  </div>
+                </div>
+              </li>
+            </ul>
+
+            <a href="ranks.html" class="btn store-cta store-cta-red">
+              Buy Ranks
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"/>
+                <polyline points="12 5 19 12 12 19"/>
+              </svg>
+            </a>
+          </article>
+
+          <!-- Right Column: KEYS (Gold on hover, permanent on mobile) -->
+          <article class="glass-card store-card store-card-keys reveal reveal-delay-1">
+            <canvas class="card-particles" data-particles="gold" aria-hidden="true"></canvas>
+            <div class="card-shimmer gold-shimmer" aria-hidden="true"></div>
+            <div class="card-glow-bottom gold-glow-bottom" aria-hidden="true"></div>
+
+            <div class="store-card-head">
+              <span class="store-badge store-badge-gold">🗝️ Crates</span>
+              <h3 class="store-title store-title-gold">CRATES</h3>
+              <p class="store-desc">Open mystery crates at spawn for custom enchants, rare gear, coins, and seasonal loot.</p>
+            </div>
+
+            <ul class="store-items">
+              <li class="store-item">
+                <div>
+                  <span class="store-item-name">Rare Key (×3)</span>
+                  <span class="store-item-meta">Starter Gear • Coins • XP Bottles</span>
+                </div>
+                <span class="store-item-price">$2.99</span>
+              </li>
+              <li class="store-item">
+                <div>
+                  <span class="store-item-name">Epic Key (×3)</span>
+                  <span class="store-item-meta">Custom Enchants • Netherite Loot</span>
+                </div>
+                <span class="store-item-price">$5.99</span>
+              </li>
+              <li class="store-item">
+                <div>
+                  <span class="store-item-name">Mythic Key (×3)</span>
+                  <span class="store-item-meta">God-Tier Armor • Spawners • Big Coins</span>
+                </div>
+                <span class="store-item-price">$11.99</span>
+              </li>
+              <li class="store-item">
+                <div>
+                  <span class="store-item-name">NOVO Bundle (×5)</span>
+                  <span class="store-item-meta">All-In-One Crate Pack • Best Value</span>
+                </div>
+                <span class="store-item-price">$19.99</span>
+              </li>
+            </ul>
+
+            <a href="crates.html" class="btn store-cta store-cta-gold">
+              Buy Crates
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"/>
+                <polyline points="12 5 19 12 12 19"/>
+              </svg>
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <div class="neon-divider" aria-hidden="true"></div>
+
+    <!-- Support The Server Section -->
+    <section class="section" id="support">
+      <div class="container">
+        <div class="glass-card support-card reveal">
+          <span class="section-eyebrow"><span class="dot"></span> Support The Server</span>
+          <h2 class="section-title">Help <span class="accent">NOVO MC</span> Grow</h2>
+          <p class="section-subtitle support-desc">
+            Every vote, rank, and crate key helps keep NOVO MC online, lag-free, and packed with new updates and events.
+          </p>
+          <div class="support-actions">
+            <a href="vote.html" class="btn btn-primary">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+              </svg>
+              Vote Daily
+            </a>
+            <a href="https://discord.gg/npFn2Q5Yk8" target="_blank" rel="noopener" class="btn btn-glass">
+              Join Discord
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <img src="assets/novomc-n.png" alt="NOVO MC">
+          <div>
+            <span class="footer-brand-name">NOVO <span>MC</span></span>
+            <span class="footer-brand-sub">play.novomc.fun • Port 25516</span>
+          </div>
+        </div>
+
+        <nav class="footer-links" aria-label="Footer links">
+          <a href="vote.html">Vote</a>
+          <a href="store.html">Shop</a>
+        </nav>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© NOVO MC 2026 • All rights reserved.</span>
+        <span>Not affiliated with Mojang Studios or Microsoft.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js" defer></script>
+</body>
+</html>

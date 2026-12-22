@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NOVO MC — Lifesteal SMP • Java &amp; Bedrock</title>
+  <meta name="description"
+    content="Join NOVO MC (play.novomc.fun), an exciting Minecraft SMP server with lifesteal, coin economy, teams &amp; raiding, weekly events, Java &amp; Bedrock cross-play, and a friendly community.">
+  <meta name="keywords"
+    content="NOVO MC, play.novomc.fun, Minecraft SMP, Lifesteal SMP, Minecraft Server, Java Edition, Bedrock Edition, Survival SMP, Minecraft India, Minecraft Community">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" type="image/png" href="assets/novomc-n.png">
+  <link rel="apple-touch-icon" href="assets/novomc-n.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+  <!-- Ambient Jet-Black & Light-Blue Neon Backdrop -->
+  <div class="ambient-layer" aria-hidden="true">
+    <div class="ambient-grid"></div>
+    <div class="ambient-orb orb-1"></div>
+    <div class="ambient-orb orb-2"></div>
+    <div class="ambient-orb orb-3"></div>
+    <canvas id="particles-canvas"></canvas>
+  </div>
+
+  <!-- Floating Glass Navbar -->
+  <header class="navbar-wrap">
+    <nav class="navbar" id="navbar" aria-label="Primary navigation">
+      <a href="#top" class="nav-brand" aria-label="NOVO MC Home">
+        <img src="assets/novomc-n.png" alt="NOVO MC" class="nav-brand-img">
+        <span class="nav-brand-text">NOVO <span>MC</span></span>
+      </a>
+
+      <ul class="nav-links">
+        <li>
+          <a href="index.html" class="nav-link nav-btn active">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+              <polyline points="9 22 9 12 15 12 15 22"/>
+            </svg>
+            HOME
+          </a>
+        </li>
+        <li>
+          <a href="store.html" class="nav-link nav-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round" aria-hidden="true">
+              <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <path d="M16 10a4 4 0 0 1-8 0" />
+            </svg>
+            STORE
+          </a>
+        </li>
+        <li>
+          <a href="vote.html" class="nav-link nav-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round" aria-hidden="true">
+              <polygon
+                points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+            </svg>
+            VOTE
+          </a>
+        </li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="#join" class="btn btn-primary btn-sm">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+            stroke-linejoin="round" aria-hidden="true">
+            <polygon points="5 3 19 12 5 21 5 3" />
+          </svg>
+          Join Us!
+        </a>
+        <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Toggle navigation menu"
+          aria-expanded="false" aria-controls="mobile-menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round" aria-hidden="true">
+            <line x1="3" y1="7" x2="21" y2="7" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="17" x2="21" y2="17" />
+          </svg>
+        </button>
+      </div>
+    </nav>
+
+    <div class="mobile-menu" id="mobile-menu" aria-label="Mobile navigation">
+      <a href="index.html" class="nav-link nav-btn active">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+          <polyline points="9 22 9 12 15 12 15 22"/>
+        </svg>
+        HOME
+      </a>
+      <a href="store.html" class="nav-link nav-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+          stroke-linejoin="round" aria-hidden="true">
+          <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <path d="M16 10a4 4 0 0 1-8 0" />
+        </svg>
+        STORE
+      </a>
+      <a href="vote.html" class="nav-link nav-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+          stroke-linejoin="round" aria-hidden="true">
+          <polygon
+            points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+        </svg>
+        VOTE
+      </a>
+      <a href="#join" class="btn btn-primary">Join Us!</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-bg" aria-hidden="true">
+        <img src="assets/hero-bg.jpg" alt="" class="hero-bg-img">
+        <div class="hero-bg-overlay"></div>
+      </div>
+
+      <div class="hero-right-stack">
+        <aside class="glass-card hero-event-card reveal" aria-label="Upcoming Event">
+          <div class="hero-event-head">
+            <span class="hero-event-dot" aria-hidden="true"></span>
+            <span class="hero-event-eyebrow">Upcoming Event</span>
+          </div>
+          <h2 class="hero-event-title">Launch Event</h2>
+          <p class="hero-event-meta">24th December 2026 • Join the Grand Opening</p>
+          <a href="https://discord.gg/npFn2Q5Yk8" target="_blank" rel="noopener" class="hero-event-link">
+            Join on Discord →
+          </a>
+        </aside>
+
+        <aside class="glass-card hero-event-card hero-video-card reveal reveal-delay-1" aria-label="Latest YouTube Video">
+          <div class="hero-event-head">
+            <span class="hero-event-dot" aria-hidden="true"></span>
+            <span class="hero-event-eyebrow">Latest Video</span>
+          </div>
+          <a href="https://www.youtube.com/@novo.valorant/videos" target="_blank" rel="noopener" class="hero-video-thumb-wrap" id="latest-yt-thumb-link">
+            <img src="assets/hero-bg.jpg" alt="Latest NOVO YT Video" class="hero-video-thumb" id="latest-yt-thumb" loading="lazy">
+          </a>
+          <h2 class="hero-event-title" id="latest-yt-title">New Upload on NOVO YT</h2>
+          <a href="https://www.youtube.com/@novo.valorant/videos" target="_blank" rel="noopener" class="hero-event-link" id="latest-yt-link">
+            Watch Now →
+          </a>
+        </aside>
+      </div>
+
+      <div class="hero-content">
+        <div class="status-pill reveal">
+          <span class="status-dot online" id="status-dot"></span>
+          <span id="status-text">Java &amp; Bedrock SMP</span>
+          <span class="status-sep">•</span>
+          <span class="status-meta" id="status-meta">v1.21+</span>
+        </div>
+
+        <div class="hero-logo-wrap reveal reveal-delay-1">
+          <div class="hero-logo-glow" aria-hidden="true"></div>
+          <img src="assets/novomc-logo.png" alt="NOVO MC — play.novomc.fun" class="hero-logo">
+        </div>
+
+        <h1 class="hero-title reveal reveal-delay-2">
+          Your journey.<br>
+          <span class="neon-text">Your legacy.</span>
+        </h1>
+
+        <p class="hero-desc reveal reveal-delay-2">
+          Battle in high-stakes Lifesteal PvP, build your team’s empire, trade in a thriving coin economy, and compete
+          in weekly events across Java &amp; Bedrock.
+        </p>
+
+        <div class="hero-actions reveal reveal-delay-3">
+          <button type="button" class="ip-pill-btn" data-copy="play.novomc.fun"
+            data-copy-label="Server IP copied: play.novomc.fun" aria-label="Copy server IP play.novomc.fun">
+            <span class="ip-pill-info">
+              <span class="ip-pill-label">Click to copy IP</span>
+              <span class="ip-pill-address">play.novomc.fun</span>
+            </span>
+            <span class="ip-pill-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+                stroke-linejoin="round">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+              </svg>
+            </span>
+          </button>
+
+          <a href="https://discord.gg/npFn2Q5Yk8" target="_blank" rel="noopener" class="btn btn-glass">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path
+                d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.74 19.74 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.3 12.3 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.84 19.84 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z" />
+            </svg>
+            Join Discord
+          </a>
+        </div>
+
+        <div class="hero-stats reveal reveal-delay-4">
+          <div class="stat-chip">
+            <span class="stat-value" id="stat-players">1.21+</span>
+            <span class="stat-label" id="stat-players-label">Latest Version</span>
+          </div>
+          <div class="stat-chip">
+            <span class="stat-value">Cross-Play</span>
+            <span class="stat-label">Java &amp; Bedrock</span>
+          </div>
+          <div class="stat-chip">
+            <span class="stat-value">25516</span>
+            <span class="stat-label">Bedrock Port</span>
+          </div>
+        </div>
+      </div>
+
+      <a href="#features" class="scroll-cue" aria-label="Scroll to features">
+        <span class="scroll-cue-mouse"><span class="scroll-cue-wheel"></span></span>
+        <span>Explore</span>
+      </a>
+      <div class="hero-flare" aria-hidden="true"></div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow"><span class="dot"></span> Server Features</span>
+          <h2 class="section-title">What we <span class="accent">have</span></h2>
+          <p class="section-subtitle">
+            Every system is tuned for intense survival gameplay, fair competition, and unforgettable moments with
+            friends.
+          </p>
+        </div>
+
+        <div class="features-grid">
+          <article class="glass-card feature-card reveal">
+            <div class="feature-media">
+              <span class="feature-tag">Cross-Platform</span>
+              <img src="assets/java.png" alt="Java and Bedrock Cross-Play" loading="lazy">
+            </div>
+            <div class="feature-body">
+              <div class="feature-title-row">
+                <span class="feature-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10" />
+                    <path d="M2 12h20" />
+                    <path
+                      d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+                  </svg>
+                </span>
+                <h3 class="feature-title">Java &amp; Bedrock</h3>
+              </div>
+              <p class="feature-desc">Play together seamlessly across PC, console, and mobile editions on one unified
+                world with low latency.</p>
+            </div>
+          </article>
+
+          <article class="glass-card feature-card reveal">
+            <div class="feature-media">
+              <span class="feature-tag">Economy</span>
+              <img src="assets/coin.png" alt="Coin Economy" loading="lazy">
+            </div>
+            <div class="feature-body">
+              <div class="feature-title-row">
+                <span class="feature-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="9" />
+                    <path d="M12 7v10" />
+                    <path d="M15 9.5c0-1.1-1.3-2-3-2s-3 .9-3 2 1.3 2 3 2 3 .9 3 2-1.3 2-3 2-3-.9-3-2" />
+                  </svg>
+                </span>
+                <h3 class="feature-title">Coin Economy</h3>
+              </div>
+              <p class="feature-desc">Earn money through trading, grinding, and battles to unlock exclusive gear and
+                rewards.</p>
+            </div>
+          </article>
+
+          <article class="glass-card feature-card reveal reveal-delay-1">
+            <div class="feature-media">
+              <span class="feature-tag">Multiplayer</span>
+              <img src="assets/teams.png" alt="Teams and Raiding" loading="lazy">
+            </div>
+            <div class="feature-body">
+              <div class="feature-title-row">
+                <span class="feature-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                  </svg>
+                </span>
+                <h3 class="feature-title">Teams &amp; Raiding</h3>
+              </div>
+              <p class="feature-desc">Forge alliances, fortify hidden bases, defend your vault, and conquer rival
+                factions.</p>
+            </div>
+          </article>
+
+          <article class="glass-card feature-card reveal reveal-delay-2">
+            <div class="feature-media">
+              <span class="feature-tag">Schedule</span>
+              <img src="assets/event.png" alt="Weekly Events" loading="lazy">
+            </div>
+            <div class="feature-body">
+              <div class="feature-title-row">
+                <span class="feature-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6" />
+                    <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18" />
+                    <path d="M4 22h16" />
+                    <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22" />
+                    <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22" />
+                    <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z" />
+                  </svg>
+                </span>
+                <h3 class="feature-title">Weekly Events</h3>
+              </div>
+              <p class="feature-desc">Join exciting server-wide challenges, tournaments, and seasonal drops with huge
+                prizes.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <div class="neon-divider" aria-hidden="true"></div>
+
+    <!-- Discord Community Section -->
+    <section class="section" id="community">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow"><span class="dot"></span> Community Hub</span>
+          <h2 class="section-title">Join the <span class="accent">Discord</span></h2>
+          <p class="section-subtitle">
+            Stay connected with players, catch live announcements, and help shape the future of NOVO MC.
+          </p>
+        </div>
+
+        <div class="glass-card discord-shell reveal">
+          <div class="discord-widget-frame">
+            <iframe src="https://discord.com/widget?id=1580615239278272547&theme=dark" width="350" height="500"
+              allowtransparency="true" frameborder="0"
+              sandbox="allow-popups allow-popups-to-escape-sandbox allow-same-origin allow-scripts"></iframe>
+          </div>
+
+          <div class="discord-copy">
+            <span class="discord-badge">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path
+                  d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.74 19.74 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.3 12.3 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.84 19.84 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028z" />
+              </svg>
+              discord.gg/npFn2Q5Yk8
+            </span>
+
+            <h3 class="discord-title">Let’s talk!</h3>
+            <p class="discord-text">
+              Hop into our official Discord server to squad up, get instant help from staff, and never miss a drop or
+              event announcement.
+            </p>
+
+            <ul class="discord-perks">
+              <li class="discord-perk">
+                <span class="perk-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                    <circle cx="9" cy="7" r="4" />
+                    <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                  </svg>
+                </span>
+                Meet other players
+              </li>
+              <li class="discord-perk">
+                <span class="perk-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10" />
+                    <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+                    <line x1="12" y1="17" x2="12.01" y2="17" />
+                  </svg>
+                </span>
+                Ask questions
+              </li>
+              <li class="discord-perk">
+                <span class="perk-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+                    <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+                  </svg>
+                </span>
+                Update notifications
+              </li>
+              <li class="discord-perk">
+                <span class="perk-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                  </svg>
+                </span>
+                Give feedback &amp; more
+              </li>
+            </ul>
+
+            <div class="discord-cta-row">
+              <a href="https://discord.gg/npFn2Q5Yk8" target="_blank" rel="noopener" class="btn btn-primary">
+                Join Discord Server
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+                  stroke-linejoin="round" aria-hidden="true">
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                  <polyline points="12 5 19 12 12 19" />
+                </svg>
+              </a>
+              <button type="button" class="btn btn-glass" data-copy="https://discord.gg/npFn2Q5Yk8"
+                data-copy-label="Discord invite link copied!">
+                Copy Invite
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="neon-divider" aria-hidden="true"></div>
+
+    <!-- Team Section -->
+    <section class="section" id="team">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow"><span class="dot"></span> Leadership</span>
+          <h2 class="section-title">Who we <span class="accent">are</span></h2>
+          <p class="section-subtitle">
+            The dedicated team keeping NOVO MC fair, active, and welcoming for every survivor.
+          </p>
+        </div>
+
+        <div class="team-grid">
+          <article class="glass-card team-card team-card-gold team-card-owner reveal">
+            <canvas class="card-particles" data-particles="gold" aria-hidden="true"></canvas>
+            <div class="card-shimmer gold-shimmer" aria-hidden="true"></div>
+            <div class="card-glow-bottom gold-glow-bottom" aria-hidden="true"></div>
+            <div class="owner-content">
+              <div class="team-avatar-wrap gold-avatar-wrap owner-avatar-wrap">
+                <img src="assets/novo.jpg" alt="NOVO YT" class="team-avatar owner-avatar" loading="lazy">
+              </div>
+              <div class="owner-info">
+                <span class="team-rank rank-gold">👑 Owner</span>
+                <a href="https://www.youtube.com/@novo.valorant" target="_blank" rel="noopener"
+                  class="team-name gold-name owner-name">NOVO YT</a>
+                <p class="team-bio gold-bio owner-bio">Founder &amp; Owner of NOVO MC — leading the server with passion,
+                  vision, and dedication.</p>
+                <div class="team-socials-row">
+                  <a href="https://www.youtube.com/@novo.valorant" target="_blank" rel="noopener"
+                    class="team-social gold-badge">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path
+                        d="M23.5 6.2a3.02 3.02 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.51A3.02 3.02 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3.02 3.02 0 0 0 2.12 2.14c1.88.51 9.38.51 9.38.51s7.5 0 9.38-.51a3.02 3.02 0 0 0 2.12-2.14A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z" />
+                    </svg>
+                    @novo.valorant
+                  </a>
+                  <a href="https://www.instagram.com/novo.valorant/" target="_blank" rel="noopener"
+                    class="team-social gold-badge">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+                      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+                      <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+                    </svg>
+                    Instagram
+                  </a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="glass-card team-card team-card-violet reveal">
+            <canvas class="card-particles" data-particles="violet" aria-hidden="true"></canvas>
+            <div class="card-shimmer violet-shimmer" aria-hidden="true"></div>
+            <div class="card-glow-bottom violet-glow-bottom" aria-hidden="true"></div>
+            <div class="team-avatar-wrap violet-avatar-wrap">
+              <img src="assets/neo.webp" alt="N3O OG" class="team-avatar" loading="lazy">
+            </div>
+            <span class="team-rank rank-violet">💻 Developer</span>
+            <a href="https://www.youtube.com/@Neoyt69" target="_blank" rel="noopener" class="team-name violet-name">N3O
+              OG</a>
+            <p class="team-bio violet-bio">Developer of NOVO MC — building custom systems and keeping the server running
+              smoothly.</p>
+            <a href="https://www.youtube.com/@Neoyt69" target="_blank" rel="noopener" class="team-social violet-badge">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path
+                  d="M23.5 6.2a3.02 3.02 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.51A3.02 3.02 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3.02 3.02 0 0 0 2.12 2.14c1.88.51 9.38.51 9.38.51s7.5 0 9.38-.51a3.02 3.02 0 0 0 2.12-2.14A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z" />
+              </svg>
+              @Neoyt69
+            </a>
+          </article>
+
+          <article class="glass-card team-card team-card-red reveal reveal-delay-1">
+            <canvas class="card-particles" data-particles="red" aria-hidden="true"></canvas>
+            <div class="card-shimmer red-shimmer" aria-hidden="true"></div>
+            <div class="card-glow-bottom red-glow-bottom" aria-hidden="true"></div>
+            <div class="team-avatar-wrap red-avatar-wrap">
+              <img src="assets/microbots.jpg" alt="Microbots" class="team-avatar" loading="lazy">
+            </div>
+            <span class="team-rank rank-red">🛡️ Admin</span>
+            <a href="https://youtube.com/@micro_short3?si=7RvMoj54Ai1l12Uc" target="_blank" rel="noopener" class="team-name red-name">Microbots</a>
+            <p class="team-bio red-bio">Ensuring a fair, secure, and enjoyable experience for everyone.</p>
+            <div class="team-socials-row">
+              <a href="https://youtube.com/@micro_short3?si=7RvMoj54Ai1l12Uc" target="_blank" rel="noopener" class="team-social red-badge">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path
+                    d="M23.5 6.2a3.02 3.02 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.51A3.02 3.02 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3.02 3.02 0 0 0 2.12 2.14c1.88.51 9.38.51 9.38.51s7.5 0 9.38-.51a3.02 3.02 0 0 0 2.12-2.14A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z" />
+                </svg>
+                @micro_short3
+              </a>
+              <a href="https://www.instagram.com/koala_darth/" target="_blank" rel="noopener" class="team-social red-badge">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+                </svg>
+                @koala_darth
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <div class="neon-divider" aria-hidden="true"></div>
+
+    <!-- How To Join Section -->
+    <section class="section" id="join">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow"><span class="dot"></span> Connect Now</span>
+          <h2 class="section-title">How to <span class="accent">join</span></h2>
+          <p class="section-subtitle">
+            Jump straight into the server on your preferred edition. Click any icon to copy instantly.
+          </p>
+        </div>
+
+        <div class="join-grid">
+          <div class="glass-card join-card reveal">
+            <div class="join-head">
+              <div class="join-edition">
+                <div class="join-icon-box" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <rect x="2" y="3" width="20" height="14" rx="2" ry="2" />
+                    <line x1="8" y1="21" x2="16" y2="21" />
+                    <line x1="12" y1="17" x2="12" y2="21" />
+                  </svg>
+                </div>
+                <div>
+                  <h3 class="join-title">Java Edition</h3>
+                  <p class="join-sub">Windows, macOS &amp; Linux</p>
+                </div>
+              </div>
+              <span class="join-badge">PC</span>
+            </div>
+
+            <div class="join-rows">
+              <div class="join-row">
+                <span class="join-key">Server IP</span>
+                <div class="join-val-group">
+                  <span class="join-val">play.novomc.fun</span>
+                  <button type="button" class="copy-mini" data-copy="play.novomc.fun" data-copy-label="Java IP copied!"
+                    aria-label="Copy Java server IP">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                      stroke-linejoin="round">
+                      <rect x="9" y="9" width="13" height="13" rx="2" />
+                      <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+
+              <div class="join-row">
+                <span class="join-key">Version</span>
+                <div class="join-val-group">
+                  <span class="join-val">1.21+</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="glass-card join-card reveal reveal-delay-1">
+            <div class="join-head">
+              <div class="join-edition">
+                <div class="join-icon-box" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <rect x="5" y="2" width="14" height="20" rx="2" ry="2" />
+                    <line x1="12" y1="18" x2="12.01" y2="18" />
+                  </svg>
+                </div>
+                <div>
+                  <h3 class="join-title">Bedrock Edition</h3>
+                  <p class="join-sub">Mobile, Console &amp; Win 10/11</p>
+                </div>
+              </div>
+              <span class="join-badge">PE / Console</span>
+            </div>
+
+            <div class="join-rows">
+              <div class="join-row">
+                <span class="join-key">Server IP</span>
+                <div class="join-val-group">
+                  <span class="join-val">play.novomc.fun</span>
+                  <button type="button" class="copy-mini" data-copy="play.novomc.fun"
+                    data-copy-label="Bedrock IP copied!" aria-label="Copy Bedrock server IP">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                      stroke-linejoin="round">
+                      <rect x="9" y="9" width="13" height="13" rx="2" />
+                      <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+
+              <div class="join-row">
+                <span class="join-key">Port</span>
+                <div class="join-val-group">
+                  <span class="join-val">25516</span>
+                  <button type="button" class="copy-mini" data-copy="25516" data-copy-label="Bedrock port copied: 25516"
+                    aria-label="Copy Bedrock port">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                      stroke-linejoin="round">
+                      <rect x="9" y="9" width="13" height="13" rx="2" />
+                      <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="neon-divider" aria-hidden="true"></div>
+
+    <!-- Support The Server Section -->
+    <section class="section" id="support">
+      <div class="container">
+        <div class="glass-card support-card reveal">
+          <span class="section-eyebrow"><span class="dot"></span> Support The Server</span>
+          <h2 class="section-title">Help <span class="accent">NOVO MC</span> Grow</h2>
+          <p class="section-subtitle support-desc">
+            Every vote, rank, and crate key helps keep NOVO MC online, lag-free, and packed with new updates and events.
+          </p>
+          <div class="support-actions">
+            <a href="store.html" class="btn btn-primary">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+                <line x1="3" y1="6" x2="21" y2="6"/>
+                <path d="M16 10a4 4 0 0 1-8 0"/>
+              </svg>
+              Visit Store
+            </a>
+            <a href="vote.html" class="btn btn-glass">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+              </svg>
+              Vote Daily
+            </a>
+            <a href="https://discord.gg/npFn2Q5Yk8" target="_blank" rel="noopener" class="btn btn-glass">
+              Join Discord
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <img src="assets/novomc-n.png" alt="NOVO MC">
+          <div>
+            <span class="footer-brand-name">NOVO <span>MC</span></span>
+            <span class="footer-brand-sub">play.novomc.fun • Port 25516</span>
+          </div>
+        </div>
+
+        <nav class="footer-links" aria-label="Footer links">
+          <a href="vote.html">Vote</a>
+          <a href="store.html">Shop</a>
+        </nav>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© NOVO MC 2026 • All rights reserved.</span>
+        <span>Not affiliated with Mojang Studios or Microsoft.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js" defer></script>
+</body>
+
+</html>

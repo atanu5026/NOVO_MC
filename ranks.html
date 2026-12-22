@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ranks — NOVO MC Store</title>
+  <meta name="description"
+    content="Choose your rank on NOVO MC (play.novomc.fun): NOVO+, VOID, MYTHIC, VIP, and ORION.">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" type="image/png" href="assets/novomc-n.png">
+  <link rel="apple-touch-icon" href="assets/novomc-n.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+  <div class="ambient-layer" aria-hidden="true">
+    <div class="ambient-grid"></div>
+    <div class="ambient-orb orb-1"></div>
+    <div class="ambient-orb orb-2"></div>
+    <div class="ambient-orb orb-3"></div>
+    <canvas id="particles-canvas"></canvas>
+  </div>
+
+  <header class="navbar-wrap">
+    <nav class="navbar" id="navbar" aria-label="Primary navigation">
+      <a href="index.html" class="nav-brand" aria-label="NOVO MC Home">
+        <img src="assets/novomc-n.png" alt="NOVO MC" class="nav-brand-img">
+        <span class="nav-brand-text">NOVO <span>MC</span></span>
+      </a>
+
+      <ul class="nav-links">
+        <li>
+          <a href="index.html" class="nav-link nav-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+              <polyline points="9 22 9 12 15 12 15 22" />
+            </svg>
+            HOME
+          </a>
+        </li>
+        <li>
+          <a href="store.html" class="nav-link nav-btn active">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round" aria-hidden="true">
+              <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <path d="M16 10a4 4 0 0 1-8 0" />
+            </svg>
+            STORE
+          </a>
+        </li>
+        <li>
+          <a href="vote.html" class="nav-link nav-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round" aria-hidden="true">
+              <polygon
+                points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+            </svg>
+            VOTE
+          </a>
+        </li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="index.html#join" class="btn btn-primary btn-sm">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+            stroke-linejoin="round" aria-hidden="true">
+            <polygon points="5 3 19 12 5 21 5 3" />
+          </svg>
+          Join Us!
+        </a>
+        <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Toggle navigation menu"
+          aria-expanded="false" aria-controls="mobile-menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round" aria-hidden="true">
+            <line x1="3" y1="7" x2="21" y2="7" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="17" x2="21" y2="17" />
+          </svg>
+        </button>
+      </div>
+    </nav>
+
+    <div class="mobile-menu" id="mobile-menu" aria-label="Mobile navigation">
+      <a href="index.html" class="nav-link nav-btn">HOME</a>
+      <a href="store.html" class="nav-link nav-btn active">STORE</a>
+      <a href="vote.html" class="nav-link nav-btn">VOTE</a>
+      <a href="index.html#join" class="btn btn-primary">Join Us!</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="section store-direct-section">
+      <div class="container">
+        <div class="ranks-top-bar">
+          <a href="store.html" class="btn btn-glass btn-sm">← Back to Store</a>
+        </div>
+
+        <div class="section-header reveal">
+          <span class="section-eyebrow"><span class="dot"></span> Server Ranks</span>
+          <h1 class="section-title">Choose Your <span class="accent">Rank</span></h1>
+          <p class="section-subtitle">
+            Select any rank below to view its full gear, enchantments, and rewards.
+          </p>
+        </div>
+
+        <div class="ranks-box-grid">
+          <a href="rank.html?rank=novoplus" class="glass-card rank-box-card reveal">
+            <canvas class="card-particles" data-particles="blue" aria-hidden="true"></canvas>
+            <span class="rank-box-tag">Top Tier</span>
+            <h2 class="rank-box-name">NOVO+</h2>
+            <span class="rank-box-price">₹150 /month</span>
+            <p class="rank-box-summary">Full Netherite Gear • 3 Totems • 16 Gapples • 32 Diamonds</p>
+            <span class="rank-box-cta">View Details →</span>
+          </a>
+
+          <a href="rank.html?rank=void" class="glass-card rank-box-card reveal reveal-delay-1">
+            <canvas class="card-particles" data-particles="blue" aria-hidden="true"></canvas>
+            <span class="rank-box-tag">Elite Tier</span>
+            <h2 class="rank-box-name">VOID</h2>
+            <span class="rank-box-price">₹100 /month</span>
+            <p class="rank-box-summary">Full Netherite Gear • 2 Totems • 12 Gapples • 16 Diamonds</p>
+            <span class="rank-box-cta">View Details →</span>
+          </a>
+
+          <a href="rank.html?rank=mythic" class="glass-card rank-box-card reveal reveal-delay-2">
+            <canvas class="card-particles" data-particles="blue" aria-hidden="true"></canvas>
+            <span class="rank-box-tag">Popular</span>
+            <h2 class="rank-box-name">MYTHIC</h2>
+            <span class="rank-box-price">₹80 /month</span>
+            <p class="rank-box-summary">Max Diamond Gear • 1 Totem • 8 Gapples • 8 Diamonds</p>
+            <span class="rank-box-cta">View Details →</span>
+          </a>
+
+          <a href="rank.html?rank=vip" class="glass-card rank-box-card reveal">
+            <canvas class="card-particles" data-particles="blue" aria-hidden="true"></canvas>
+            <span class="rank-box-tag">Starter+</span>
+            <h2 class="rank-box-name">VIP</h2>
+            <span class="rank-box-price">₹50 /month</span>
+            <p class="rank-box-summary">Diamond Gear • Shield • 5 Gapples • 16 Iron Ingots</p>
+            <span class="rank-box-cta">View Details →</span>
+          </a>
+
+          <a href="rank.html?rank=orion" class="glass-card rank-box-card reveal reveal-delay-1">
+            <canvas class="card-particles" data-particles="blue" aria-hidden="true"></canvas>
+            <span class="rank-box-tag">Starter</span>
+            <h2 class="rank-box-name">ORION</h2>
+            <span class="rank-box-price">₹40 /month</span>
+            <p class="rank-box-summary">Full Iron Gear • Shield • 3 Gapples • 8 Iron Ingots</p>
+            <span class="rank-box-cta">View Details →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <img src="assets/novomc-n.png" alt="NOVO MC">
+          <div>
+            <span class="footer-brand-name">NOVO <span>MC</span></span>
+            <span class="footer-brand-sub">play.novomc.fun • Port 25516</span>
+          </div>
+        </div>
+
+        <nav class="footer-links" aria-label="Footer links">
+          <a href="vote.html">Vote</a>
+          <a href="store.html">Shop</a>
+        </nav>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© NOVO MC 2026 • All rights reserved.</span>
+        <span>Not affiliated with Mojang Studios or Microsoft.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js" defer></script>
+</body>
+
+</html>
