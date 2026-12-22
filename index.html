@@ -71,10 +71,21 @@
             VOTE
           </a>
         </li>
+        <li>
+          <a href="gallery.html" class="nav-link nav-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+              <circle cx="8.5" cy="8.5" r="1.5"/>
+              <polyline points="21 15 16 10 5 21"/>
+            </svg>
+            GALLERY
+          </a>
+        </li>
       </ul>
 
       <div class="nav-actions">
-        <a href="#join" class="btn btn-primary btn-sm">
+        <a href="staff.html" class="btn btn-glass btn-sm">Staff Apply</a>
+      <a href="#join" class="btn btn-primary btn-sm">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
             stroke-linejoin="round" aria-hidden="true">
             <polygon points="5 3 19 12 5 21 5 3" />
@@ -119,6 +130,8 @@
         </svg>
         VOTE
       </a>
+      <a href="gallery.html" class="nav-link nav-btn">GALLERY</a>
+      <a href="staff.html" class="btn btn-glass">Staff Apply</a>
       <a href="#join" class="btn btn-primary">Join Us!</a>
     </div>
   </header>
@@ -129,6 +142,34 @@
       <div class="hero-bg" aria-hidden="true">
         <img src="assets/hero-bg.jpg" alt="" class="hero-bg-img">
         <div class="hero-bg-overlay"></div>
+      </div>
+
+      <div class="hero-left-stack">
+        <aside class="glass-card hero-event-card hero-timer-card reveal" aria-label="Server Launch Countdown">
+          <div class="hero-event-head">
+            <span class="hero-event-dot" aria-hidden="true"></span>
+            <span class="hero-event-eyebrow">Server Launch</span>
+          </div>
+          <h2 class="hero-event-title">24th Dec 2026 • 9:30 PM</h2>
+          <div class="launch-timer-grid" id="launch-timer">
+            <div class="launch-timer-cell">
+              <span class="launch-timer-num" id="lt-days">00</span>
+              <span class="launch-timer-lbl">Days</span>
+            </div>
+            <div class="launch-timer-cell">
+              <span class="launch-timer-num" id="lt-hours">00</span>
+              <span class="launch-timer-lbl">Hrs</span>
+            </div>
+            <div class="launch-timer-cell">
+              <span class="launch-timer-num" id="lt-mins">00</span>
+              <span class="launch-timer-lbl">Min</span>
+            </div>
+            <div class="launch-timer-cell">
+              <span class="launch-timer-num" id="lt-secs">00</span>
+              <span class="launch-timer-lbl">Sec</span>
+            </div>
+          </div>
+        </aside>
       </div>
 
       <div class="hero-right-stack">
@@ -419,7 +460,8 @@
                 </span>
                 Give feedback &amp; more
               </li>
-            </ul>
+      
+      </ul>
 
             <div class="discord-cta-row">
               <a href="https://discord.gg/npFn2Q5Yk8" target="_blank" rel="noopener" class="btn btn-primary">
@@ -724,6 +766,7 @@
     </div>
   </footer>
 
+  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js" defer></script>
   <script src="js/main.js" defer></script>
 </body>
 

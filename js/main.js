@@ -101,6 +101,43 @@
     });
   }
 
+  /* ---------- Lenis Smooth Scroll & Anchor Scrolling ---------- */
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let lenis = null;
+
+  if (typeof window.Lenis === 'function' && !prefersReduced) {
+    lenis = new window.Lenis({
+      duration: 1.15,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      smoothWheel: true,
+    });
+
+    const rafLenis = (time) => {
+      lenis.raf(time);
+      requestAnimationFrame(rafLenis);
+    };
+    requestAnimationFrame(rafLenis);
+  }
+
+  document.addEventListener('click', (e) => {
+    const link = e.target.closest('a[href^="#"]');
+    if (!link) return;
+    const hash = link.getAttribute('href');
+    if (!hash || hash === '#') return;
+    const target = document.querySelector(hash);
+    if (!target) return;
+    e.preventDefault();
+    if (lenis) {
+      lenis.scrollTo(target, { offset: -80 });
+    } else {
+      const top = target.getBoundingClientRect().top + window.scrollY - 80;
+      window.scrollTo({
+        top: Math.max(0, top),
+        behavior: prefersReduced ? 'auto' : 'smooth',
+      });
+    }
+  });
+
   /* ---------- Cursor Spotlight on Glass Cards ---------- */
   document.querySelectorAll('.glass-card').forEach((card) => {
     card.addEventListener('pointermove', (e) => {
@@ -150,7 +187,6 @@
 
   /* ---------- Ambient Neon Blue Particle Canvas ---------- */
   const canvas = document.getElementById('particles-canvas');
-  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   if (canvas && !prefersReduced) {
     const ctx = canvas.getContext('2d');
@@ -622,6 +658,41 @@
         li.textContent = item;
         listEl.appendChild(li);
       });
+    }
+  }
+
+  /* ---------- Server Launch Countdown Timer (24 Dec 2026 9:30 PM IST) ---------- */
+  const ltDays = document.getElementById('lt-days');
+  const ltHours = document.getElementById('lt-hours');
+  const ltMins = document.getElementById('lt-mins');
+  const ltSecs = document.getElementById('lt-secs');
+
+  if (ltDays && ltHours && ltMins && ltSecs) {
+    const targetTime = new Date('2026-12-24T21:30:00+05:30').getTime();
+    const pad = (n) => String(Math.max(0, n)).padStart(2, '0');
+    const timerWrap = document.querySelector('.hero-left-stack');
+    let timerId = null;
+
+    const updateTimer = () => {
+      const diff = targetTime - Date.now();
+      if (diff <= 0) {
+        if (timerId) clearInterval(timerId);
+        if (timerWrap) timerWrap.remove();
+        return;
+      }
+      const days = Math.floor(diff / 86400000);
+      const hours = Math.floor((diff % 86400000) / 3600000);
+      const mins = Math.floor((diff % 3600000) / 60000);
+      const secs = Math.floor((diff % 60000) / 1000);
+      ltDays.textContent = pad(days);
+      ltHours.textContent = pad(hours);
+      ltMins.textContent = pad(mins);
+      ltSecs.textContent = pad(secs);
+    };
+
+    updateTimer();
+    if (targetTime - Date.now() > 0) {
+      timerId = setInterval(updateTimer, 1000);
     }
   }
 
