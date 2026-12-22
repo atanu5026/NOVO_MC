@@ -967,7 +967,11 @@ button {
     flex-direction: column;
     gap: 1.75rem;
   }
+  .hero-content {
+    order: 1;
+  }
   .hero-right-stack {
+    order: 2;
     position: relative;
     top: auto;
     right: auto;
