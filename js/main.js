@@ -6,6 +6,7 @@
   'use strict';
 
   const SERVER_IP = 'play.novomc.fun';
+  const FORCE_MAINTENANCE = true;
   const VOTE_STORAGE_KEY = 'novomc_votes_v1';
 
   /* ---------- Toast Notification ---------- */
@@ -811,7 +812,7 @@
     const applyServerStatus = (online, playersOnline, playersMax, motdText) => {
       statusDot.classList.remove('online', 'offline');
       if (online) {
-        const isMaintenance = motdText.includes('maintenance') || motdText.includes('whitelist');
+        const isMaintenance = FORCE_MAINTENANCE || motdText.includes('maintenance') || motdText.includes('whitelist');
         const playersLabel = playersMax ? `${playersOnline} / ${playersMax} Players Online` : `${playersOnline} Players Online`;
         statusDot.classList.add('online');
         statusText.textContent = isMaintenance ? 'Maintenance' : 'Server Online';
