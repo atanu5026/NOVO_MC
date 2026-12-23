@@ -1305,8 +1305,55 @@ button {
   height: auto;
   filter: drop-shadow(0 14px 34px rgba(0, 0, 0, 0.85)) drop-shadow(0 0 22px rgba(56, 189, 248, 0.25));
   transition: filter 0.35s ease;
-  animation: heroLogoFloat 3.8s ease-in-out infinite;
-  will-change: transform;
+  animation: heroLogoFloat 3.8s ease-in-out infinite, heroLogoLightning 5.5s ease-in-out infinite;
+  will-change: transform, filter;
+}
+
+.hero-logo-wrap::before,
+.hero-logo-wrap::after {
+  content: "";
+  position: absolute;
+  inset: -12px -20px;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0;
+}
+
+.hero-logo-wrap::before {
+  background: radial-gradient(circle at 28% 35%, rgba(224, 242, 254, 0.9) 0%, rgba(56, 189, 248, 0.45) 18%, transparent 45%);
+  animation: lightningArcA 5.5s linear infinite;
+}
+
+.hero-logo-wrap::after {
+  background: radial-gradient(circle at 74% 48%, rgba(255, 255, 255, 0.95) 0%, rgba(85, 204, 255, 0.5) 16%, transparent 42%);
+  animation: lightningArcB 5.5s linear infinite;
+}
+
+@keyframes heroLogoLightning {
+  0%, 72%, 82%, 100% {
+    filter: drop-shadow(0 14px 34px rgba(0, 0, 0, 0.85)) drop-shadow(0 0 22px rgba(56, 189, 248, 0.25));
+  }
+  74% {
+    filter: drop-shadow(0 14px 34px rgba(0, 0, 0, 0.85)) drop-shadow(0 0 42px rgba(186, 230, 253, 0.95)) brightness(1.32);
+  }
+  76% {
+    filter: drop-shadow(0 14px 34px rgba(0, 0, 0, 0.85)) drop-shadow(0 0 24px rgba(56, 189, 248, 0.4)) brightness(1.05);
+  }
+  78% {
+    filter: drop-shadow(0 14px 34px rgba(0, 0, 0, 0.85)) drop-shadow(0 0 54px rgba(224, 242, 254, 1)) brightness(1.42);
+  }
+}
+
+@keyframes lightningArcA {
+  0%, 73%, 77%, 100% { opacity: 0; }
+  74.5% { opacity: 0.95; }
+  75.5% { opacity: 0.2; }
+}
+
+@keyframes lightningArcB {
+  0%, 77%, 81%, 100% { opacity: 0; }
+  78.5% { opacity: 1; }
+  79.5% { opacity: 0.25; }
 }
 
 .hero-logo:hover {
