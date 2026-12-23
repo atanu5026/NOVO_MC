@@ -804,44 +804,58 @@
   };
 
   if (statusDot && statusText) {
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 5000);
-
-    fetch(`https://api.mcsrvstat.us/3/${SERVER_IP}`, { signal: controller.signal })
-      .then((res) => (res.ok ? res.json() : null))
-      .then((data) => {
-        clearTimeout(timer);
-        if (data && data.online) {
-          const online = data.players?.online ?? 0;
-          const max = data.players?.max ?? 0;
-          const motdText = (data.motd?.clean || []).join(' ').toLowerCase();
-          const isMaintenance = motdText.includes('maintenance') || motdText.includes('whitelist');
-
-          statusDot.classList.add('online');
-          statusText.textContent = isMaintenance ? 'Maintenance' : 'Server Online';
-          if (statusMeta) statusMeta.textContent = max ? `${online} / ${max} playing` : `${online} playing`;
-          if (playersStat) playersStat.textContent = `${online}`;
-          if (playersStatLabel) playersStatLabel.textContent = 'Players Online';
-
-          if (isMaintenance) {
-            setStatusBox('maintenance', 'MAINTENANCE');
-          } else {
-            setStatusBox('online', 'ONLINE');
-          }
-        } else {
-          statusDot.classList.add('offline');
-          statusText.textContent = 'Java & Bedrock Ready';
-          if (statusMeta) statusMeta.textContent = '1.21+';
-          setStatusBox('offline', 'OFFLINE');
-        }
-      })
-      .catch(() => {
-        clearTimeout(timer);
+    const applyServerStatus = (online, playersOnline, playersMax, motdText) => {
+      statusDot.classList.remove('online', 'offline');
+      if (online) {
+        const isMaintenance = motdText.includes('maintenance') || motdText.includes('whitelist');
         statusDot.classList.add('online');
-        statusText.textContent = 'Java & Bedrock SMP';
-        if (statusMeta) statusMeta.textContent = 'v1.21+';
+        statusText.textContent = isMaintenance ? 'Maintenance' : 'Server Online';
+        if (statusMeta) statusMeta.textContent = playersMax ? `${playersOnline} / ${playersMax} playing` : `${playersOnline} playing`;
+        if (playersStat) playersStat.textContent = `${playersOnline}`;
+        if (playersStatLabel) playersStatLabel.textContent = 'Players Online';
+        setStatusBox(isMaintenance ? 'maintenance' : 'online', isMaintenance ? 'MAINTENANCE' : 'ONLINE');
+      } else {
+        statusDot.classList.add('offline');
+        statusText.textContent = 'Java & Bedrock Ready';
+        if (statusMeta) statusMeta.textContent = '1.21+';
         setStatusBox('offline', 'OFFLINE');
-      });
+      }
+    };
+
+    const checkServerStatus = async () => {
+      try {
+        const res = await fetch(`https://api.mcstatus.io/v2/status/java/${SERVER_IP}`);
+        if (res.ok) {
+          const data = await res.json();
+          if (data && data.online) {
+            const motd = (data.motd?.clean || '').toLowerCase();
+            applyServerStatus(true, data.players?.online ?? 0, data.players?.max ?? 0, motd);
+            return;
+          }
+        }
+      } catch {
+        // Fallback to mcsrvstat.us
+      }
+
+      try {
+        const res2 = await fetch(`https://api.mcsrvstat.us/3/${SERVER_IP}`);
+        if (res2.ok) {
+          const data2 = await res2.json();
+          if (data2 && data2.online) {
+            const motd2 = (data2.motd?.clean || []).join(' ').toLowerCase();
+            applyServerStatus(true, data2.players?.online ?? 0, data2.players?.max ?? 0, motd2);
+            return;
+          }
+        }
+      } catch {
+        // Keep offline state
+      }
+
+      applyServerStatus(false, 0, 0, '');
+    };
+
+    checkServerStatus();
+    setInterval(checkServerStatus, 60000);
   }
 
   /* ---------- Daily Vote Progress Tracker (vote.html) ---------- */
