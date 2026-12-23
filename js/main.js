@@ -6,7 +6,7 @@
   'use strict';
 
   const SERVER_IP = 'play.novomc.fun';
-  const FORCE_MAINTENANCE = false; // Set true to show MAINTENANCE whenever the server is online.
+  const FORCE_MAINTENANCE = true; // Set true to show MAINTENANCE whenever the server is online.
   const VOTE_STORAGE_KEY = 'novomc_votes_v1';
 
   /* ---------- Toast Notification ---------- */
