@@ -2819,7 +2819,7 @@ a.team-social:hover {
     padding: 3.5rem 0;
   }
   .store-direct-section {
-    padding-top: calc(var(--nav-height) + 1.75rem);
+    padding-top: calc(var(--nav-height) + 3.5rem);
   }
   .ranks-box-grid,
   .rank-detail-list {
