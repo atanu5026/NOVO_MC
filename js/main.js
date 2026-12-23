@@ -6,7 +6,7 @@
   'use strict';
 
   const SERVER_IP = 'play.novomc.fun';
-  const FORCE_MAINTENANCE = true; // Set true to show MAINTENANCE whenever the server is online.
+  const FORCE_MAINTENANCE = true;
   const VOTE_STORAGE_KEY = 'novomc_votes_v1';
 
   /* ---------- Toast Notification ---------- */
@@ -809,39 +809,23 @@
   };
 
   if (statusDot && statusText) {
-    const applyServerStatus = (online, playersOnline = 0, playersMax = 0, motdText = '') => {
+    // Top pill: fixed text, never changed by server status
+    statusText.textContent = 'Java & Bedrock';
+    if (statusMeta) statusMeta.textContent = '1.21.11+';
+
+    const applyServerStatus = (online, playersOnline, playersMax, motdText) => {
       statusDot.classList.remove('online', 'offline');
-      statusText.textContent = 'Java & Bedrock';
-
-      if (statusMeta) statusMeta.textContent = '1.21.11 +';
-
-      // The manual switch only changes the display when the server is actually online.
       if (online) {
-        const isMaintenance =
-          FORCE_MAINTENANCE ||
-          /maintenance|whitelist/i.test(String(motdText || ''));
-
-        const playersLabel = playersMax
-          ? `${playersOnline} / ${playersMax} Players Online`
-          : `${playersOnline} Players Online`;
-
+        const isMaintenance = FORCE_MAINTENANCE || motdText.includes('maintenance') || motdText.includes('whitelist');
+        const playersLabel = playersMax ? `${playersOnline} / ${playersMax} Players Online` : `${playersOnline} Players Online`;
         statusDot.classList.add('online');
-
-        if (playersStat) playersStat.textContent = String(playersOnline);
+        if (playersStat) playersStat.textContent = `${playersOnline}`;
         if (playersStatLabel) playersStatLabel.textContent = 'Players Online';
-
-        setStatusBox(
-          isMaintenance ? 'maintenance' : 'online',
-          isMaintenance ? 'MAINTENANCE' : 'ONLINE',
-          playersLabel
-        );
+        // Status box: FORCE_MAINTENANCE alone decides maintenance
+        setStatusBox(FORCE_MAINTENANCE ? 'maintenance' : 'online', FORCE_MAINTENANCE ? 'MAINTENANCE' : 'ONLINE', playersLabel);
       } else {
         statusDot.classList.add('offline');
-
-        if (playersStat) playersStat.textContent = '0';
-        if (playersStatLabel) playersStatLabel.textContent = 'Players Online';
-
-        setStatusBox('offline', 'OFFLINE', '0 Players Online');
+        setStatusBox(FORCE_MAINTENANCE ? 'maintenance' : 'offline', FORCE_MAINTENANCE ? 'MAINTENANCE' : 'OFFLINE', '0 Players Online');
       }
     };
 
