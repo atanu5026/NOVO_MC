@@ -729,6 +729,61 @@
       });
   }
 
+  /* ---------- Gallery Lightbox Modal (gallery.html) ---------- */
+  const galleryCards = Array.from(document.querySelectorAll('.gallery-card'));
+  if (galleryCards.length) {
+    const lightbox = document.createElement('div');
+    lightbox.className = 'gallery-lightbox';
+    lightbox.setAttribute('role', 'dialog');
+    lightbox.setAttribute('aria-modal', 'true');
+    lightbox.innerHTML = `
+      <button type="button" class="gallery-lightbox-close" aria-label="Close">&times;</button>
+      <button type="button" class="gallery-lightbox-nav gallery-lightbox-prev" aria-label="Previous">&#8249;</button>
+      <div class="gallery-lightbox-inner">
+        <img src="" alt="" class="gallery-lightbox-img">
+        <p class="gallery-lightbox-caption"></p>
+      </div>
+      <button type="button" class="gallery-lightbox-nav gallery-lightbox-next" aria-label="Next">&#8250;</button>
+    `;
+    document.body.appendChild(lightbox);
+
+    const lbImg = lightbox.querySelector('.gallery-lightbox-img');
+    const lbCap = lightbox.querySelector('.gallery-lightbox-caption');
+    let currentIdx = 0;
+
+    const showSlide = (idx) => {
+      currentIdx = (idx + galleryCards.length) % galleryCards.length;
+      const card = galleryCards[currentIdx];
+      const img = card.querySelector('img');
+      const title = card.querySelector('.gallery-title');
+      if (img) {
+        lbImg.src = img.src;
+        lbImg.alt = img.alt || '';
+      }
+      if (lbCap) lbCap.textContent = title ? title.textContent : '';
+      lightbox.classList.add('open');
+    };
+
+    const closeLightbox = () => lightbox.classList.remove('open');
+
+    galleryCards.forEach((card, idx) => {
+      card.addEventListener('click', () => showSlide(idx));
+    });
+
+    lightbox.querySelector('.gallery-lightbox-close').addEventListener('click', closeLightbox);
+    lightbox.querySelector('.gallery-lightbox-prev').addEventListener('click', () => showSlide(currentIdx - 1));
+    lightbox.querySelector('.gallery-lightbox-next').addEventListener('click', () => showSlide(currentIdx + 1));
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (!lightbox.classList.contains('open')) return;
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowLeft') showSlide(currentIdx - 1);
+      if (e.key === 'ArrowRight') showSlide(currentIdx + 1);
+    });
+  }
+
   /* ---------- Live Server Status Check ---------- */
   const statusDot = document.getElementById('status-dot');
   const statusText = document.getElementById('status-text');
