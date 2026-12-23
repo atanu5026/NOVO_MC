@@ -586,62 +586,72 @@
   const crateDetailName = document.getElementById('crate-detail-name');
   if (crateDetailName) {
     const CRATES_DATA = {
-      rare: {
-        name: 'Rare Key (×3)',
-        tag: 'Starter Crate',
-        price: '$2.99',
-        sub: 'Starter Gear • Coins • XP Bottles',
+      novoplus: {
+        name: 'NOVO +',
+        tag: 'Top Tier Crate',
+        price: '₹100',
+        sub: 'Top-Tier Crate • Best Rewards',
         items: [
-          '3× Rare Crate Keys delivered in-game',
-          'Enchanted Iron & Diamond Starter Gear',
-          '5,000 – 15,000 In-Game Coins',
-          'Experience Bottles & Golden Apples',
-          'Building Blocks & Survival Supplies',
-        ],
-      },
-      epic: {
-        name: 'Epic Key (×3)',
-        tag: 'Popular Crate',
-        price: '$5.99',
-        sub: 'Custom Enchants • Netherite Loot',
-        items: [
-          '3× Epic Crate Keys delivered in-game',
-          'Custom Enchanted Diamond & Netherite Gear',
-          '15,000 – 40,000 In-Game Coins',
-          'Totem of Undying & Ender Pearls',
-          'Rare Enchantment Books',
-        ],
-      },
-      mythic: {
-        name: 'Mythic Key (×3)',
-        tag: 'High Tier Crate',
-        price: '$11.99',
-        sub: 'God-Tier Armor • Spawners • Big Coins',
-        items: [
-          '3× Mythic Crate Keys delivered in-game',
+          'NOVO + Crate Key delivered in-game',
           'Maxed Netherite Armor & Weapons',
-          'Mob Spawners & Rare Base Items',
+          'Exclusive Seasonal & Mythic Drops',
           '50,000 – 120,000 In-Game Coins',
           'Multiple Totems & Enchanted Golden Apples',
         ],
       },
-      novobundle: {
-        name: 'NOVO Bundle (×5)',
-        tag: 'Best Value Pack',
-        price: '$19.99',
-        sub: 'All-In-One Crate Pack • Best Value',
+      monthly: {
+        name: 'Monthly Crate',
+        tag: 'Limited Crate',
+        price: '₹80',
+        sub: 'Limited Monthly Loot & Gear',
         items: [
-          '5× Mixed Crate Keys (Rare, Epic & Mythic)',
-          'Guaranteed High-Tier Loot Roll',
-          'Bonus 100,000 In-Game Coins',
-          'Exclusive Seasonal Crate Drops',
+          'Monthly Crate Key delivered in-game',
+          'Limited-Edition Monthly Armor & Tools',
+          'Mob Spawners & Rare Base Items',
+          '30,000 – 75,000 In-Game Coins',
+        ],
+      },
+      party: {
+        name: 'Party Crate',
+        tag: 'Special Crate',
+        price: '₹70',
+        sub: 'Event & Celebration Rewards',
+        items: [
+          'Party Crate Key delivered in-game',
+          'Fun Event Gear & Custom Cosmetics',
+          'Totem of Undying & Ender Pearls',
+          '20,000 – 50,000 In-Game Coins',
+        ],
+      },
+      epic: {
+        name: 'Epic Crate',
+        tag: 'Popular Crate',
+        price: '₹50',
+        sub: 'Custom Enchants • Netherite Loot',
+        items: [
+          'Epic Crate Key delivered in-game',
+          'Custom Enchanted Diamond & Netherite Gear',
+          '15,000 – 40,000 In-Game Coins',
+          'Rare Enchantment Books',
+        ],
+      },
+      arcane: {
+        name: 'Arcane Crate',
+        tag: 'Starter Crate',
+        price: '₹40',
+        sub: 'Starter Gear • Coins • XP',
+        items: [
+          'Arcane Crate Key delivered in-game',
+          'Enchanted Iron & Diamond Starter Gear',
+          '5,000 – 15,000 In-Game Coins',
+          'Experience Bottles & Golden Apples',
         ],
       },
     };
 
     const params = new URLSearchParams(window.location.search);
-    const key = (params.get('crate') || 'rare').toLowerCase();
-    const data = CRATES_DATA[key] || CRATES_DATA.rare;
+    const key = (params.get('crate') || 'novoplus').toLowerCase();
+    const data = CRATES_DATA[key] || CRATES_DATA.novoplus;
 
     document.title = `${data.name} — NOVO MC Store`;
     crateDetailName.textContent = data.name;
