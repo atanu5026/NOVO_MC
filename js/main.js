@@ -778,6 +778,7 @@
 
   const statusBox = document.getElementById('server-status-box');
   const statusBoxText = document.getElementById('server-status-text');
+  const statusBoxPlayers = document.getElementById('server-status-players');
   const heroLeftStack = document.querySelector('.hero-left-stack');
   const heroStatusPill = document.querySelector('.hero-content .status-pill');
 
@@ -795,12 +796,15 @@
     window.addEventListener('resize', placeStatusBox, { passive: true });
   }
 
-  const setStatusBox = (state, label) => {
+  const setStatusBox = (state, label, playersText) => {
     if (!statusBox || !statusBoxText) return;
     statusBox.classList.remove('is-online', 'is-maintenance');
     if (state === 'online') statusBox.classList.add('is-online');
     if (state === 'maintenance') statusBox.classList.add('is-maintenance');
     statusBoxText.textContent = label;
+    if (statusBoxPlayers && playersText !== undefined) {
+      statusBoxPlayers.textContent = playersText;
+    }
   };
 
   if (statusDot && statusText) {
@@ -808,17 +812,18 @@
       statusDot.classList.remove('online', 'offline');
       if (online) {
         const isMaintenance = motdText.includes('maintenance') || motdText.includes('whitelist');
+        const playersLabel = playersMax ? `${playersOnline} / ${playersMax} Players Online` : `${playersOnline} Players Online`;
         statusDot.classList.add('online');
         statusText.textContent = isMaintenance ? 'Maintenance' : 'Server Online';
         if (statusMeta) statusMeta.textContent = playersMax ? `${playersOnline} / ${playersMax} playing` : `${playersOnline} playing`;
         if (playersStat) playersStat.textContent = `${playersOnline}`;
         if (playersStatLabel) playersStatLabel.textContent = 'Players Online';
-        setStatusBox(isMaintenance ? 'maintenance' : 'online', isMaintenance ? 'MAINTENANCE' : 'ONLINE');
+        setStatusBox(isMaintenance ? 'maintenance' : 'online', isMaintenance ? 'MAINTENANCE' : 'ONLINE', playersLabel);
       } else {
         statusDot.classList.add('offline');
         statusText.textContent = 'Java & Bedrock Ready';
         if (statusMeta) statusMeta.textContent = '1.21+';
-        setStatusBox('offline', 'OFFLINE');
+        setStatusBox('offline', 'OFFLINE', '0 Players Online');
       }
     };
 
