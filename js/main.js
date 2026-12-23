@@ -105,8 +105,8 @@
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let lenis = null;
 
-  const isDesktopPointer = window.matchMedia('(pointer: fine)').matches && window.innerWidth > 1024;
-  if (typeof window.Lenis === 'function' && !prefersReduced && isDesktopPointer) {
+  const isTouchDevice = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
+  if (typeof window.Lenis === 'function' && !prefersReduced && !isTouchDevice && window.innerWidth > 1024) {
     lenis = new window.Lenis({
       duration: 1.15,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
