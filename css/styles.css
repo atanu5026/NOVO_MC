@@ -1286,11 +1286,11 @@ button {
 }
 
 .hero-title .neon-text {
-  background: linear-gradient(120deg, #e0f2fe 0%, #7dd3fc 42%, #38bdf8 80%, #0ea5e9 100%);
+  background: linear-gradient(120deg, #ffffff 0%, #bae6fd 35%, #55ccff 70%, #38bdf8 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  filter: drop-shadow(0 0 24px rgba(56, 189, 248, 0.55));
+  filter: drop-shadow(0 0 18px rgba(125, 211, 252, 0.85)) drop-shadow(0 0 38px rgba(14, 165, 255, 0.65));
 }
 
 .hero-desc {
