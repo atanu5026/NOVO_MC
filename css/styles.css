@@ -118,13 +118,16 @@ button {
 ::-webkit-scrollbar {
   width: 8px;
 }
+
 ::-webkit-scrollbar-track {
   background: #000000;
 }
+
 ::-webkit-scrollbar-thumb {
   background: rgba(14, 165, 255, 0.38);
   border-radius: 0px;
 }
+
 ::-webkit-scrollbar-thumb:hover {
   background: rgba(85, 204, 255, 0.72);
 }
@@ -196,13 +199,23 @@ button {
 }
 
 @keyframes orbFloatA {
-  0% { transform: translate3d(0, 0, 0) scale(1); }
-  100% { transform: translate3d(55px, 40px, 0) scale(1.08); }
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+
+  100% {
+    transform: translate3d(55px, 40px, 0) scale(1.08);
+  }
 }
 
 @keyframes orbFloatB {
-  0% { transform: translate3d(0, 0, 0) scale(1); }
-  100% { transform: translate3d(-65px, -35px, 0) scale(1.1); }
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+
+  100% {
+    transform: translate3d(-65px, -35px, 0) scale(1.1);
+  }
 }
 
 /* ============================================================
@@ -305,11 +318,9 @@ button {
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  background: radial-gradient(
-    420px circle at var(--mx, 50%) var(--my, 50%),
-    rgba(125, 211, 252, 0.14),
-    transparent 55%
-  );
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%),
+      rgba(125, 211, 252, 0.14),
+      transparent 55%);
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.35s ease;
@@ -342,12 +353,12 @@ button {
   opacity: 1;
 }
 
-.glass-card > * {
+.glass-card>* {
   position: relative;
   z-index: 2;
 }
 
-.glass-card > .card-particles {
+.glass-card>.card-particles {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -357,16 +368,18 @@ button {
 }
 
 /* Keep card particles visible over feature/vote banner photos while staying behind text */
-.glass-card.feature-card > .card-particles,
-.glass-card.vote-card > .card-particles {
+.glass-card.feature-card>.card-particles,
+.glass-card.vote-card>.card-particles {
   z-index: 2;
 }
-.glass-card.feature-card > .feature-body,
-.glass-card.vote-card > .vote-body {
+
+.glass-card.feature-card>.feature-body,
+.glass-card.vote-card>.vote-body {
   z-index: 3;
 }
-.glass-card.feature-card > .feature-media,
-.glass-card.vote-card > .vote-banner {
+
+.glass-card.feature-card>.feature-media,
+.glass-card.vote-card>.vote-banner {
   z-index: 1;
 }
 
@@ -450,14 +463,27 @@ button {
   transform: translateY(24px);
   transition: opacity 0.75s var(--ease-out), transform 0.75s var(--ease-out);
 }
+
 .reveal.in-view {
   opacity: 1;
   transform: translateY(0);
 }
-.reveal-delay-1 { transition-delay: 0.08s; }
-.reveal-delay-2 { transition-delay: 0.16s; }
-.reveal-delay-3 { transition-delay: 0.24s; }
-.reveal-delay-4 { transition-delay: 0.32s; }
+
+.reveal-delay-1 {
+  transition-delay: 0.08s;
+}
+
+.reveal-delay-2 {
+  transition-delay: 0.16s;
+}
+
+.reveal-delay-3 {
+  transition-delay: 0.24s;
+}
+
+.reveal-delay-4 {
+  transition-delay: 0.32s;
+}
 
 /* ============================================================
    Floating Glass Navbar
@@ -532,6 +558,7 @@ button {
 .nav-brand-text {
   color: var(--text-primary);
 }
+
 .nav-brand-text span {
   color: var(--blue-300);
   text-shadow: 0 0 14px rgba(56, 189, 248, 0.65);
@@ -635,10 +662,12 @@ button {
   color: var(--blue-200);
   transition: background 0.25s ease, border-color 0.25s ease;
 }
+
 .nav-toggle:hover {
   background: rgba(56, 189, 248, 0.2);
   border-color: rgba(125, 211, 252, 0.55);
 }
+
 .nav-toggle svg {
   width: 20px;
   height: 20px;
@@ -679,8 +708,15 @@ button {
 }
 
 @keyframes fadeDown {
-  from { opacity: 0; transform: translateY(-8px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 /* ============================================================
@@ -728,14 +764,12 @@ button {
   pointer-events: none;
   background:
     radial-gradient(ellipse 52% 45% at 50% 42%, rgba(56, 189, 248, 0.16) 0%, transparent 72%),
-    linear-gradient(
-      115deg,
+    linear-gradient(115deg,
       transparent 20%,
       rgba(125, 211, 252, 0.08) 44%,
       rgba(56, 189, 248, 0.12) 50%,
       rgba(125, 211, 252, 0.06) 56%,
-      transparent 80%
-    );
+      transparent 80%);
   background-size: 100% 100%, 240% 240%;
   animation: heroLightSweep 12s ease-in-out infinite alternate;
   mix-blend-mode: screen;
@@ -758,10 +792,12 @@ button {
     transform: scale(1.04) translate3d(-1.2%, -0.6%, 0);
     filter: saturate(1.2) contrast(1.05) brightness(0.96);
   }
+
   50% {
     transform: scale(1.1) translate3d(0.4%, -1.1%, 0);
     filter: saturate(1.32) contrast(1.09) brightness(1.05);
   }
+
   100% {
     transform: scale(1.13) translate3d(1.2%, 0.7%, 0);
     filter: saturate(1.24) contrast(1.07) brightness(0.99);
@@ -773,9 +809,11 @@ button {
     background-position: 50% 50%, 0% 50%;
     opacity: 0.65;
   }
+
   50% {
     opacity: 1;
   }
+
   100% {
     background-position: 50% 50%, 100% 50%;
     opacity: 0.75;
@@ -1032,9 +1070,11 @@ button {
     flex-direction: column;
     gap: 1.75rem;
   }
+
   .hero-content {
     order: 1;
   }
+
   .hero-left-stack,
   .hero-right-stack {
     order: 2;
@@ -1044,6 +1084,7 @@ button {
     right: auto;
     width: min(360px, 100%);
   }
+
   .hero-content .server-status-box {
     width: auto;
     margin-bottom: 1.35rem;
@@ -1096,6 +1137,7 @@ button {
   background: var(--blue-300);
   box-shadow: 0 0 12px var(--blue-400);
 }
+
 .status-dot::after {
   content: "";
   position: absolute;
@@ -1104,21 +1146,31 @@ button {
   border: 1px solid rgba(85, 204, 255, 0.72);
   animation: pulseRing 2.1s ease-out infinite;
 }
+
 .status-dot.online {
   background: #38bdf8;
   box-shadow: 0 0 14px #7dd3fc;
 }
+
 .status-dot.offline {
   background: #94a3b8;
   box-shadow: none;
 }
+
 .status-dot.offline::after {
   display: none;
 }
 
 @keyframes pulseRing {
-  0% { transform: scale(0.8); opacity: 0.9; }
-  100% { transform: scale(1.9); opacity: 0; }
+  0% {
+    transform: scale(0.8);
+    opacity: 0.9;
+  }
+
+  100% {
+    transform: scale(1.9);
+    opacity: 0;
+  }
 }
 
 .status-sep {
@@ -1198,13 +1250,16 @@ button {
 .server-status-box.is-online {
   border-color: rgba(34, 197, 94, 0.45);
 }
+
 .server-status-box.is-online .server-status-dot {
   background: #22c55e;
   box-shadow: 0 0 12px rgba(34, 197, 94, 0.85);
 }
+
 .server-status-box.is-online .server-status-dot::after {
   border-color: rgba(34, 197, 94, 0.8);
 }
+
 .server-status-box.is-online .server-status-text {
   color: #86efac;
 }
@@ -1213,13 +1268,16 @@ button {
 .server-status-box.is-maintenance {
   border-color: rgba(234, 179, 8, 0.5);
 }
+
 .server-status-box.is-maintenance .server-status-dot {
   background: #eab308;
   box-shadow: 0 0 12px rgba(234, 179, 8, 0.85);
 }
+
 .server-status-box.is-maintenance .server-status-dot::after {
   border-color: rgba(234, 179, 8, 0.8);
 }
+
 .server-status-box.is-maintenance .server-status-text {
   color: #fde047;
 }
@@ -1250,24 +1308,31 @@ button {
   animation: heroLogoFloat 3.8s ease-in-out infinite;
   will-change: transform;
 }
+
 .hero-logo:hover {
   filter: drop-shadow(0 18px 38px rgba(0, 0, 0, 0.9)) drop-shadow(0 0 34px rgba(85, 204, 255, 0.55));
 }
 
 @keyframes heroLogoFloat {
-  0%, 100% {
+
+  0%,
+  100% {
     transform: translateY(0);
   }
+
   50% {
     transform: translateY(-10px);
   }
 }
 
 @keyframes heroLogoGlowPulse {
-  0%, 100% {
+
+  0%,
+  100% {
     opacity: 0.78;
     transform: scale(0.96);
   }
+
   50% {
     opacity: 1;
     transform: scale(1.06);
@@ -1286,11 +1351,11 @@ button {
 }
 
 .hero-title .neon-text {
-  background: linear-gradient(120deg, #ffffff 0%, #bae6fd 35%, #55ccff 70%, #38bdf8 100%);
+  background: linear-gradient(120deg, #e0f2fe 0%, #7dd3fc 42%, #38bdf8 80%, #0ea5e9 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  filter: drop-shadow(0 0 18px rgba(125, 211, 252, 0.85)) drop-shadow(0 0 38px rgba(14, 165, 255, 0.65));
+  filter: drop-shadow(0 0 24px rgba(56, 189, 248, 0.55));
 }
 
 .hero-desc {
@@ -1372,9 +1437,11 @@ button {
   box-shadow: 0 0 20px rgba(14, 165, 255, 0.55);
   transition: transform 0.3s var(--ease-out);
 }
+
 .ip-pill-btn:hover .ip-pill-icon {
   transform: scale(1.06);
 }
+
 .ip-pill-icon svg {
   width: 19px;
   height: 19px;
@@ -1433,9 +1500,11 @@ button {
   text-transform: uppercase;
   transition: color 0.25s ease;
 }
+
 .scroll-cue:hover {
   color: var(--blue-200);
 }
+
 .scroll-cue-mouse {
   width: 22px;
   height: 36px;
@@ -1446,6 +1515,7 @@ button {
   justify-content: center;
   padding-top: 6px;
 }
+
 .scroll-cue-wheel {
   width: 4px;
   height: 7px;
@@ -1456,9 +1526,20 @@ button {
 }
 
 @keyframes scrollWheel {
-  0% { transform: translateY(0); opacity: 1; }
-  80% { transform: translateY(10px); opacity: 0; }
-  100% { transform: translateY(0); opacity: 0; }
+  0% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+
+  80% {
+    transform: translateY(10px);
+    opacity: 0;
+  }
+
+  100% {
+    transform: translateY(0);
+    opacity: 0;
+  }
 }
 
 /* ============================================================
@@ -1550,6 +1631,7 @@ button {
   box-shadow: 0 0 16px rgba(14, 165, 255, 0.22);
   flex-shrink: 0;
 }
+
 .feature-icon svg {
   width: 17px;
   height: 17px;
@@ -1617,6 +1699,7 @@ button {
   font-weight: 600;
   margin-bottom: 1.15rem;
 }
+
 .discord-badge svg {
   width: 16px;
   height: 16px;
@@ -1657,6 +1740,7 @@ button {
   color: #e2e8f0;
   transition: border-color 0.25s ease, background 0.25s ease;
 }
+
 .discord-perk:hover {
   border-color: rgba(125, 211, 252, 0.36);
   background: rgba(56, 189, 248, 0.08);
@@ -1673,6 +1757,7 @@ button {
   color: var(--blue-300);
   flex-shrink: 0;
 }
+
 .perk-icon svg {
   width: 14px;
   height: 14px;
@@ -1727,9 +1812,9 @@ button {
 }
 
 /* Shared Glow Card Effects (Gold for Owner, Violet for Developer, Red for Admin) */
-.glass-card.team-card-gold > .card-particles,
-.glass-card.team-card-violet > .card-particles,
-.glass-card.team-card-red > .card-particles {
+.glass-card.team-card-gold>.card-particles,
+.glass-card.team-card-violet>.card-particles,
+.glass-card.team-card-red>.card-particles {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -1738,9 +1823,9 @@ button {
   z-index: 1;
 }
 
-.glass-card.team-card-gold > .card-shimmer,
-.glass-card.team-card-violet > .card-shimmer,
-.glass-card.team-card-red > .card-shimmer {
+.glass-card.team-card-gold>.card-shimmer,
+.glass-card.team-card-violet>.card-shimmer,
+.glass-card.team-card-red>.card-shimmer {
   position: absolute;
   inset: 0;
   pointer-events: none;
@@ -1749,9 +1834,9 @@ button {
   animation: cardShimmer 6.5s ease-in-out infinite;
 }
 
-.glass-card.team-card-gold > .card-glow-bottom,
-.glass-card.team-card-violet > .card-glow-bottom,
-.glass-card.team-card-red > .card-glow-bottom {
+.glass-card.team-card-gold>.card-glow-bottom,
+.glass-card.team-card-violet>.card-glow-bottom,
+.glass-card.team-card-red>.card-glow-bottom {
   position: absolute;
   bottom: 0;
   left: 10%;
@@ -1761,9 +1846,9 @@ button {
   z-index: 2;
 }
 
-.glass-card.team-card-gold > *:not(.card-particles):not(.card-shimmer):not(.card-glow-bottom),
-.glass-card.team-card-violet > *:not(.card-particles):not(.card-shimmer):not(.card-glow-bottom),
-.glass-card.team-card-red > *:not(.card-particles):not(.card-shimmer):not(.card-glow-bottom) {
+.glass-card.team-card-gold>*:not(.card-particles):not(.card-shimmer):not(.card-glow-bottom),
+.glass-card.team-card-violet>*:not(.card-particles):not(.card-shimmer):not(.card-glow-bottom),
+.glass-card.team-card-red>*:not(.card-particles):not(.card-shimmer):not(.card-glow-bottom) {
   position: relative;
   z-index: 3;
 }
@@ -1828,25 +1913,21 @@ button {
 }
 
 .glass-card.team-card-gold::before {
-  background: radial-gradient(
-    420px circle at var(--mx, 50%) var(--my, 50%),
-    rgba(253, 224, 71, 0.22),
-    rgba(245, 158, 11, 0.08) 40%,
-    transparent 62%
-  );
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%),
+      rgba(253, 224, 71, 0.22),
+      rgba(245, 158, 11, 0.08) 40%,
+      transparent 62%);
 }
 
 .glass-card.team-card-gold::after {
   left: 8%;
   right: 8%;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(250, 204, 21, 0.55) 26%,
-    #fef08a 50%,
-    rgba(250, 204, 21, 0.55) 74%,
-    transparent
-  );
+  background: linear-gradient(90deg,
+      transparent,
+      rgba(250, 204, 21, 0.55) 26%,
+      #fef08a 50%,
+      rgba(250, 204, 21, 0.55) 74%,
+      transparent);
   opacity: 0.95;
   box-shadow: 0 0 16px rgba(250, 204, 21, 0.65);
 }
@@ -1866,14 +1947,12 @@ button {
 }
 
 .gold-shimmer {
-  background: linear-gradient(
-    112deg,
-    transparent 28%,
-    rgba(254, 240, 138, 0.08) 46%,
-    rgba(250, 204, 21, 0.14) 50%,
-    rgba(254, 240, 138, 0.08) 54%,
-    transparent 72%
-  );
+  background: linear-gradient(112deg,
+      transparent 28%,
+      rgba(254, 240, 138, 0.08) 46%,
+      rgba(250, 204, 21, 0.14) 50%,
+      rgba(254, 240, 138, 0.08) 54%,
+      transparent 72%);
 }
 
 .gold-glow-bottom {
@@ -1956,25 +2035,21 @@ a.gold-badge:hover {
 }
 
 .glass-card.team-card-violet::before {
-  background: radial-gradient(
-    420px circle at var(--mx, 50%) var(--my, 50%),
-    rgba(196, 181, 253, 0.22),
-    rgba(139, 92, 246, 0.08) 40%,
-    transparent 62%
-  );
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%),
+      rgba(196, 181, 253, 0.22),
+      rgba(139, 92, 246, 0.08) 40%,
+      transparent 62%);
 }
 
 .glass-card.team-card-violet::after {
   left: 8%;
   right: 8%;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(167, 139, 250, 0.62) 26%,
-    #ddd6fe 50%,
-    rgba(167, 139, 250, 0.62) 74%,
-    transparent
-  );
+  background: linear-gradient(90deg,
+      transparent,
+      rgba(167, 139, 250, 0.62) 26%,
+      #ddd6fe 50%,
+      rgba(167, 139, 250, 0.62) 74%,
+      transparent);
   opacity: 0.95;
   box-shadow: 0 0 16px rgba(139, 92, 246, 0.72);
 }
@@ -1994,14 +2069,12 @@ a.gold-badge:hover {
 }
 
 .violet-shimmer {
-  background: linear-gradient(
-    112deg,
-    transparent 28%,
-    rgba(196, 181, 253, 0.08) 46%,
-    rgba(139, 92, 246, 0.14) 50%,
-    rgba(196, 181, 253, 0.08) 54%,
-    transparent 72%
-  );
+  background: linear-gradient(112deg,
+      transparent 28%,
+      rgba(196, 181, 253, 0.08) 46%,
+      rgba(139, 92, 246, 0.14) 50%,
+      rgba(196, 181, 253, 0.08) 54%,
+      transparent 72%);
   animation-delay: 0.9s;
 }
 
@@ -2080,25 +2153,21 @@ a.violet-badge:hover {
 }
 
 .glass-card.team-card-red::before {
-  background: radial-gradient(
-    420px circle at var(--mx, 50%) var(--my, 50%),
-    rgba(248, 113, 113, 0.22),
-    rgba(220, 38, 38, 0.08) 40%,
-    transparent 62%
-  );
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%),
+      rgba(248, 113, 113, 0.22),
+      rgba(220, 38, 38, 0.08) 40%,
+      transparent 62%);
 }
 
 .glass-card.team-card-red::after {
   left: 8%;
   right: 8%;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(239, 68, 68, 0.6) 26%,
-    #fca5a5 50%,
-    rgba(239, 68, 68, 0.6) 74%,
-    transparent
-  );
+  background: linear-gradient(90deg,
+      transparent,
+      rgba(239, 68, 68, 0.6) 26%,
+      #fca5a5 50%,
+      rgba(239, 68, 68, 0.6) 74%,
+      transparent);
   opacity: 0.95;
   box-shadow: 0 0 16px rgba(239, 68, 68, 0.72);
 }
@@ -2118,14 +2187,12 @@ a.violet-badge:hover {
 }
 
 .red-shimmer {
-  background: linear-gradient(
-    112deg,
-    transparent 28%,
-    rgba(252, 165, 165, 0.08) 46%,
-    rgba(239, 68, 68, 0.14) 50%,
-    rgba(252, 165, 165, 0.08) 54%,
-    transparent 72%
-  );
+  background: linear-gradient(112deg,
+      transparent 28%,
+      rgba(252, 165, 165, 0.08) 46%,
+      rgba(239, 68, 68, 0.14) 50%,
+      rgba(252, 165, 165, 0.08) 54%,
+      transparent 72%);
   animation-delay: 1.8s;
 }
 
@@ -2175,7 +2242,9 @@ a.violet-badge:hover {
 }
 
 @keyframes goldGlowPulse {
-  0%, 100% {
+
+  0%,
+  100% {
     box-shadow:
       inset 0 1px 0 rgba(254, 240, 138, 0.45),
       inset 0 -1px 0 rgba(217, 119, 6, 0.25),
@@ -2183,6 +2252,7 @@ a.violet-badge:hover {
       0 0 64px rgba(245, 158, 11, 0.12),
       0 24px 60px rgba(0, 0, 0, 0.82);
   }
+
   50% {
     box-shadow:
       inset 0 1px 0 rgba(254, 249, 195, 0.68),
@@ -2200,6 +2270,7 @@ a.violet-badge:hover {
       0 0 54px rgba(245, 158, 11, 0.22),
       0 16px 38px rgba(0, 0, 0, 0.88);
   }
+
   100% {
     box-shadow:
       0 0 38px rgba(254, 240, 138, 0.72),
@@ -2209,7 +2280,9 @@ a.violet-badge:hover {
 }
 
 @keyframes violetGlowPulse {
-  0%, 100% {
+
+  0%,
+  100% {
     box-shadow:
       inset 0 1px 0 rgba(221, 214, 254, 0.42),
       inset 0 -1px 0 rgba(109, 40, 217, 0.26),
@@ -2217,6 +2290,7 @@ a.violet-badge:hover {
       0 0 64px rgba(109, 40, 217, 0.14),
       0 24px 60px rgba(0, 0, 0, 0.82);
   }
+
   50% {
     box-shadow:
       inset 0 1px 0 rgba(237, 233, 254, 0.66),
@@ -2234,6 +2308,7 @@ a.violet-badge:hover {
       0 0 54px rgba(109, 40, 217, 0.24),
       0 16px 38px rgba(0, 0, 0, 0.88);
   }
+
   100% {
     box-shadow:
       0 0 38px rgba(221, 214, 254, 0.72),
@@ -2243,7 +2318,9 @@ a.violet-badge:hover {
 }
 
 @keyframes redGlowPulse {
-  0%, 100% {
+
+  0%,
+  100% {
     box-shadow:
       inset 0 1px 0 rgba(254, 202, 202, 0.4),
       inset 0 -1px 0 rgba(185, 28, 28, 0.24),
@@ -2251,6 +2328,7 @@ a.violet-badge:hover {
       0 0 64px rgba(185, 28, 28, 0.14),
       0 24px 60px rgba(0, 0, 0, 0.82);
   }
+
   50% {
     box-shadow:
       inset 0 1px 0 rgba(254, 226, 226, 0.64),
@@ -2268,6 +2346,7 @@ a.violet-badge:hover {
       0 0 54px rgba(185, 28, 28, 0.24),
       0 16px 38px rgba(0, 0, 0, 0.88);
   }
+
   100% {
     box-shadow:
       0 0 38px rgba(252, 165, 165, 0.72),
@@ -2277,8 +2356,14 @@ a.violet-badge:hover {
 }
 
 @keyframes cardShimmer {
-  0% { transform: translateX(-120%); }
-  45%, 100% { transform: translateX(120%); }
+  0% {
+    transform: translateX(-120%);
+  }
+
+  45%,
+  100% {
+    transform: translateX(120%);
+  }
 }
 
 .team-rank {
@@ -2360,10 +2445,12 @@ a.team-name:hover {
   border: 1px solid rgba(125, 211, 252, 0.22);
   transition: background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
 }
+
 .team-social svg {
   width: 15px;
   height: 15px;
 }
+
 a.team-social:hover {
   background: rgba(56, 189, 248, 0.2);
   border-color: rgba(125, 211, 252, 0.55);
@@ -2423,6 +2510,7 @@ a.team-social:hover {
   color: var(--blue-300);
   box-shadow: 0 0 22px rgba(14, 165, 255, 0.28);
 }
+
 .join-icon-box svg {
   width: 24px;
   height: 24px;
@@ -2501,6 +2589,7 @@ a.team-social:hover {
   color: var(--blue-300);
   transition: background 0.25s ease, color 0.25s ease, transform 0.2s ease, border-color 0.25s ease;
 }
+
 .copy-mini:hover {
   background: var(--blue-400);
   border-color: var(--blue-200);
@@ -2508,6 +2597,7 @@ a.team-social:hover {
   transform: scale(1.06);
   box-shadow: 0 0 16px rgba(56, 189, 248, 0.5);
 }
+
 .copy-mini svg {
   width: 15px;
   height: 15px;
@@ -2815,27 +2905,34 @@ a.team-social:hover {
   .container {
     padding: 0 1rem;
   }
+
   .section {
     padding: 3.5rem 0;
   }
+
   .store-direct-section {
     padding-top: calc(var(--nav-height) + 3.5rem);
   }
+
   .ranks-box-grid,
   .rank-detail-list {
     grid-template-columns: 1fr;
   }
+
   .store-card,
   .rank-box-card,
   .rank-detail-card {
     padding: 1.5rem 1.25rem;
   }
+
   .rank-buy-btn {
     width: 100%;
   }
+
   .hero-event-card {
     padding: 1rem 1.15rem;
   }
+
   .footer-inner,
   .footer-bottom {
     flex-direction: column;
@@ -2862,7 +2959,7 @@ a.team-social:hover {
   gap: 1.5rem;
 }
 
-.store-card > .card-particles {
+.store-card>.card-particles {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -2873,7 +2970,7 @@ a.team-social:hover {
   transition: opacity 0.4s ease;
 }
 
-.store-card > .card-shimmer {
+.store-card>.card-shimmer {
   position: absolute;
   inset: 0;
   pointer-events: none;
@@ -2883,7 +2980,7 @@ a.team-social:hover {
   transition: opacity 0.35s ease;
 }
 
-.store-card > .card-glow-bottom {
+.store-card>.card-glow-bottom {
   position: absolute;
   bottom: 0;
   left: 10%;
@@ -2895,7 +2992,7 @@ a.team-social:hover {
   transition: opacity 0.35s ease;
 }
 
-.store-card > *:not(.card-particles):not(.card-shimmer):not(.card-glow-bottom) {
+.store-card>*:not(.card-particles):not(.card-shimmer):not(.card-glow-bottom) {
   position: relative;
   z-index: 3;
 }
@@ -3091,12 +3188,10 @@ a.team-social:hover {
 }
 
 .glass-card.store-card-ranks:hover::before {
-  background: radial-gradient(
-    420px circle at var(--mx, 50%) var(--my, 50%),
-    rgba(248, 113, 113, 0.22),
-    rgba(220, 38, 38, 0.08) 40%,
-    transparent 62%
-  );
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%),
+      rgba(248, 113, 113, 0.22),
+      rgba(220, 38, 38, 0.08) 40%,
+      transparent 62%);
 }
 
 .glass-card.store-card-ranks:hover::after {
@@ -3104,12 +3199,12 @@ a.team-social:hover {
   box-shadow: 0 0 16px rgba(239, 68, 68, 0.72);
 }
 
-.glass-card.store-card-ranks:hover > .card-particles,
-.glass-card.store-card-ranks:hover > .card-glow-bottom {
+.glass-card.store-card-ranks:hover>.card-particles,
+.glass-card.store-card-ranks:hover>.card-glow-bottom {
   opacity: 1;
 }
 
-.glass-card.store-card-ranks:hover > .card-shimmer {
+.glass-card.store-card-ranks:hover>.card-shimmer {
   opacity: 1;
   animation: cardShimmer 4.5s ease-in-out infinite;
 }
@@ -3161,12 +3256,10 @@ a.team-social:hover {
 }
 
 .glass-card.store-card-keys:hover::before {
-  background: radial-gradient(
-    420px circle at var(--mx, 50%) var(--my, 50%),
-    rgba(253, 224, 71, 0.22),
-    rgba(245, 158, 11, 0.08) 40%,
-    transparent 62%
-  );
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%),
+      rgba(253, 224, 71, 0.22),
+      rgba(245, 158, 11, 0.08) 40%,
+      transparent 62%);
 }
 
 .glass-card.store-card-keys:hover::after {
@@ -3174,12 +3267,12 @@ a.team-social:hover {
   box-shadow: 0 0 16px rgba(250, 204, 21, 0.72);
 }
 
-.glass-card.store-card-keys:hover > .card-particles,
-.glass-card.store-card-keys:hover > .card-glow-bottom {
+.glass-card.store-card-keys:hover>.card-particles,
+.glass-card.store-card-keys:hover>.card-glow-bottom {
   opacity: 1;
 }
 
-.glass-card.store-card-keys:hover > .card-shimmer {
+.glass-card.store-card-keys:hover>.card-shimmer {
   opacity: 1;
   animation: cardShimmer 4.5s ease-in-out infinite;
 }
@@ -3232,31 +3325,38 @@ a.team-social:hover {
       0 24px 60px rgba(0, 0, 0, 0.85);
     animation: redGlowPulse 3.8s ease-in-out infinite;
   }
-  .glass-card.store-card-ranks > .card-particles,
-  .glass-card.store-card-ranks > .card-glow-bottom,
-  .glass-card.store-card-ranks > .card-shimmer {
+
+  .glass-card.store-card-ranks>.card-particles,
+  .glass-card.store-card-ranks>.card-glow-bottom,
+  .glass-card.store-card-ranks>.card-shimmer {
     opacity: 1;
   }
-  .glass-card.store-card-ranks > .card-shimmer {
+
+  .glass-card.store-card-ranks>.card-shimmer {
     animation: cardShimmer 5.5s ease-in-out infinite;
   }
+
   .glass-card.store-card-ranks .store-badge-red {
     background: rgba(239, 68, 68, 0.18);
     border-color: rgba(248, 113, 113, 0.72);
     color: #fecaca;
   }
+
   .glass-card.store-card-ranks .store-title-red {
     background: linear-gradient(120deg, #fff1f2 0%, #fecaca 30%, #f87171 65%, #dc2626 100%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
   }
+
   .glass-card.store-card-ranks .store-item {
     border-color: rgba(248, 113, 113, 0.24);
   }
+
   .glass-card.store-card-ranks .store-item-price {
     color: #fca5a5;
   }
+
   .glass-card.store-card-ranks .store-cta-red {
     background: linear-gradient(135deg, #f87171 0%, #dc2626 100%);
     border-color: rgba(254, 202, 202, 0.65);
@@ -3274,31 +3374,38 @@ a.team-social:hover {
       0 24px 60px rgba(0, 0, 0, 0.85);
     animation: goldGlowPulse 3.8s ease-in-out infinite;
   }
-  .glass-card.store-card-keys > .card-particles,
-  .glass-card.store-card-keys > .card-glow-bottom,
-  .glass-card.store-card-keys > .card-shimmer {
+
+  .glass-card.store-card-keys>.card-particles,
+  .glass-card.store-card-keys>.card-glow-bottom,
+  .glass-card.store-card-keys>.card-shimmer {
     opacity: 1;
   }
-  .glass-card.store-card-keys > .card-shimmer {
+
+  .glass-card.store-card-keys>.card-shimmer {
     animation: cardShimmer 5.5s ease-in-out infinite;
   }
+
   .glass-card.store-card-keys .store-badge-gold {
     background: rgba(250, 204, 21, 0.18);
     border-color: rgba(253, 224, 71, 0.72);
     color: #fef08a;
   }
+
   .glass-card.store-card-keys .store-title-gold {
     background: linear-gradient(120deg, #fffbeb 0%, #fef08a 30%, #facc15 65%, #d97706 100%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
   }
+
   .glass-card.store-card-keys .store-item {
     border-color: rgba(253, 224, 71, 0.24);
   }
+
   .glass-card.store-card-keys .store-item-price {
     color: #fef08a;
   }
+
   .glass-card.store-card-keys .store-cta-gold {
     background: linear-gradient(135deg, #fde047 0%, #d97706 100%);
     border-color: rgba(254, 249, 195, 0.68);
@@ -3584,6 +3691,7 @@ a.team-social:hover {
   .support-card {
     padding: 2rem 1.25rem;
   }
+
   .support-actions .btn {
     width: 100%;
   }
@@ -3878,6 +3986,7 @@ a.team-social:hover {
   font-weight: 700;
   font-size: 1rem;
 }
+
 .footer-brand-name span {
   color: var(--blue-300);
 }
@@ -3963,12 +4072,27 @@ a.team-social:hover {
 }
 
 @keyframes toastIn {
-  from { opacity: 0; transform: translateY(16px) scale(0.95); }
-  to { opacity: 1; transform: translateY(0) scale(1); }
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.95);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
 }
+
 @keyframes toastOut {
-  from { opacity: 1; transform: translateY(0) scale(1); }
-  to { opacity: 0; transform: translateY(12px) scale(0.95); }
+  from {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+  to {
+    opacity: 0;
+    transform: translateY(12px) scale(0.95);
+  }
 }
 
 /* ============================================================
@@ -3976,6 +4100,7 @@ a.team-social:hover {
    ============================================================ */
 
 @media (max-width: 1024px) {
+
   .hero,
   .hero-vote,
   .store-direct-section {
@@ -3984,20 +4109,25 @@ a.team-social:hover {
     padding-top: calc(var(--nav-height) + 2.25rem);
     padding-bottom: 3.5rem;
   }
+
   .nav-links,
   .nav-actions .btn {
     display: none;
   }
+
   .nav-toggle {
     display: flex;
   }
+
   .discord-shell {
     grid-template-columns: 1fr;
     gap: 1.75rem;
   }
+
   .discord-widget-frame iframe {
     height: 360px;
   }
+
   .vote-tips-grid {
     grid-template-columns: 1fr;
   }
@@ -4013,37 +4143,47 @@ a.team-social:hover {
   .section {
     padding: 4.5rem 0;
   }
+
   .hero {
     padding-top: 7.5rem;
   }
+
   .hero-stats {
     grid-template-columns: repeat(3, 1fr);
     gap: 0.55rem;
   }
+
   .stat-chip {
     padding: 0.7rem 0.5rem;
   }
+
   .stat-value {
     font-size: 1.05rem;
   }
+
   .discord-perks {
     grid-template-columns: 1fr;
   }
+
   .team-grid {
     grid-template-columns: 1fr;
   }
+
   .glass-card.team-card-owner {
     padding: 2.2rem 1.75rem 2rem;
   }
+
   .owner-content {
     flex-direction: column;
     text-align: center;
     gap: 1.35rem;
   }
+
   .owner-avatar-wrap {
     width: 138px;
     height: 138px;
   }
+
   .owner-info {
     align-items: center;
   }
@@ -4053,29 +4193,36 @@ a.team-social:hover {
   .features-grid {
     grid-template-columns: 1fr;
   }
+
   .ip-pill-btn {
     width: 100%;
     max-width: 340px;
     justify-content: space-between;
   }
+
   .discord-shell {
     padding: 1.25rem;
   }
+
   .join-card {
     padding: 1.35rem;
   }
+
   .join-row {
     flex-direction: column;
     align-items: flex-start;
     gap: 0.45rem;
   }
+
   .join-val-group {
     width: 100%;
     justify-content: space-between;
   }
+
   .scroll-cue {
     display: none;
   }
+
   .nav-brand-img {
     height: 36px;
     max-width: 42px;
@@ -4083,7 +4230,10 @@ a.team-social:hover {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
+
+  *,
+  *::before,
+  *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
