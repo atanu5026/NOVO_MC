@@ -3977,6 +3977,9 @@ a.team-social:hover {
    ============================================================ */
 
 @media (max-width: 1024px) {
+  .hero {
+    padding-top: calc(var(--nav-height) + 2.5rem);
+  }
   .nav-links,
   .nav-actions .btn {
     display: none;
