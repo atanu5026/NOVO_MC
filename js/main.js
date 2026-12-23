@@ -815,14 +815,14 @@
         const isMaintenance = FORCE_MAINTENANCE || motdText.includes('maintenance') || motdText.includes('whitelist');
         const playersLabel = playersMax ? `${playersOnline} / ${playersMax} Players Online` : `${playersOnline} Players Online`;
         statusDot.classList.add('online');
-        statusText.textContent = isMaintenance ? 'Maintenance' : 'Server Online';
+        statusText.textContent = 'Java & Bedrock';
         if (statusMeta) statusMeta.textContent = '1.21.11 +';
         if (playersStat) playersStat.textContent = `${playersOnline}`;
         if (playersStatLabel) playersStatLabel.textContent = 'Players Online';
         setStatusBox(isMaintenance ? 'maintenance' : 'online', isMaintenance ? 'MAINTENANCE' : 'ONLINE', playersLabel);
       } else {
         statusDot.classList.add('offline');
-        statusText.textContent = 'Java & Bedrock Ready';
+        statusText.textContent = 'Java & Bedrock';
         if (statusMeta) statusMeta.textContent = '1.21.11 +';
         setStatusBox('offline', 'OFFLINE', '0 Players Online');
       }
