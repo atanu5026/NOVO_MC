@@ -822,6 +822,9 @@ button {
   left: 1.5rem;
   z-index: 4;
   width: 300px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
 }
 
 .launch-timer-grid {
@@ -1042,6 +1045,10 @@ button {
     right: auto;
     width: min(360px, 100%);
   }
+  .hero-content .server-status-box {
+    width: auto;
+    margin-bottom: 1.35rem;
+  }
 }
 
 /* Giveaway & Events Banner Above Status Pill */
@@ -1123,6 +1130,99 @@ button {
   font-family: var(--font-mono);
   font-size: 0.78rem;
   color: var(--blue-300);
+}
+
+/* Rectangular Server Status Box (Grey Radiating Circle + OFFLINE) */
+.server-status-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  width: 100%;
+  padding: 0.75rem 1.25rem;
+  border-radius: 0px;
+  background: rgba(4, 10, 20, 0.72);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 8px 24px rgba(0, 0, 0, 0.55);
+}
+
+.server-status-label {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.server-status-sep {
+  width: 1px;
+  height: 16px;
+  background: rgba(148, 163, 184, 0.3);
+}
+
+.server-status-state {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.server-status-dot {
+  position: relative;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #94a3b8;
+  box-shadow: 0 0 10px rgba(148, 163, 184, 0.75);
+}
+
+.server-status-dot::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(148, 163, 184, 0.75);
+  animation: pulseRing 2s ease-out infinite;
+}
+
+.server-status-text {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: #cbd5e1;
+}
+
+/* Online (Green) */
+.server-status-box.is-online {
+  border-color: rgba(34, 197, 94, 0.45);
+}
+.server-status-box.is-online .server-status-dot {
+  background: #22c55e;
+  box-shadow: 0 0 12px rgba(34, 197, 94, 0.85);
+}
+.server-status-box.is-online .server-status-dot::after {
+  border-color: rgba(34, 197, 94, 0.8);
+}
+.server-status-box.is-online .server-status-text {
+  color: #86efac;
+}
+
+/* Maintenance (Yellow) */
+.server-status-box.is-maintenance {
+  border-color: rgba(234, 179, 8, 0.5);
+}
+.server-status-box.is-maintenance .server-status-dot {
+  background: #eab308;
+  box-shadow: 0 0 12px rgba(234, 179, 8, 0.85);
+}
+.server-status-box.is-maintenance .server-status-dot::after {
+  border-color: rgba(234, 179, 8, 0.8);
+}
+.server-status-box.is-maintenance .server-status-text {
+  color: #fde047;
 }
 
 /* Hero Logo Display */
@@ -3877,6 +3977,13 @@ a.team-social:hover {
    ============================================================ */
 
 @media (max-width: 1024px) {
+  .nav-links,
+  .nav-actions .btn {
+    display: none;
+  }
+  .nav-toggle {
+    display: flex;
+  }
   .discord-shell {
     grid-template-columns: 1fr;
     gap: 1.75rem;
@@ -3896,13 +4003,6 @@ a.team-social:hover {
 }
 
 @media (max-width: 768px) {
-  .nav-links,
-  .nav-actions .btn {
-    display: none;
-  }
-  .nav-toggle {
-    display: flex;
-  }
   .section {
     padding: 4.5rem 0;
   }

@@ -791,6 +791,33 @@
   const playersStat = document.getElementById('stat-players');
   const playersStatLabel = document.getElementById('stat-players-label');
 
+  const statusBox = document.getElementById('server-status-box');
+  const statusBoxText = document.getElementById('server-status-text');
+  const heroLeftStack = document.querySelector('.hero-left-stack');
+  const heroStatusPill = document.querySelector('.hero-content .status-pill');
+
+  if (statusBox && heroLeftStack && heroStatusPill) {
+    const placeStatusBox = () => {
+      if (window.innerWidth <= 960) {
+        if (statusBox.previousElementSibling !== heroStatusPill) {
+          heroStatusPill.insertAdjacentElement('afterend', statusBox);
+        }
+      } else if (statusBox.parentElement !== heroLeftStack) {
+        heroLeftStack.appendChild(statusBox);
+      }
+    };
+    placeStatusBox();
+    window.addEventListener('resize', placeStatusBox, { passive: true });
+  }
+
+  const setStatusBox = (state, label) => {
+    if (!statusBox || !statusBoxText) return;
+    statusBox.classList.remove('is-online', 'is-maintenance');
+    if (state === 'online') statusBox.classList.add('is-online');
+    if (state === 'maintenance') statusBox.classList.add('is-maintenance');
+    statusBoxText.textContent = label;
+  };
+
   if (statusDot && statusText) {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 5000);
@@ -802,15 +829,25 @@
         if (data && data.online) {
           const online = data.players?.online ?? 0;
           const max = data.players?.max ?? 0;
+          const motdText = (data.motd?.clean || []).join(' ').toLowerCase();
+          const isMaintenance = motdText.includes('maintenance') || motdText.includes('whitelist');
+
           statusDot.classList.add('online');
-          statusText.textContent = 'Server Online';
+          statusText.textContent = isMaintenance ? 'Maintenance' : 'Server Online';
           if (statusMeta) statusMeta.textContent = max ? `${online} / ${max} playing` : `${online} playing`;
           if (playersStat) playersStat.textContent = `${online}`;
           if (playersStatLabel) playersStatLabel.textContent = 'Players Online';
+
+          if (isMaintenance) {
+            setStatusBox('maintenance', 'MAINTENANCE');
+          } else {
+            setStatusBox('online', 'ONLINE');
+          }
         } else {
           statusDot.classList.add('offline');
           statusText.textContent = 'Java & Bedrock Ready';
           if (statusMeta) statusMeta.textContent = '1.21+';
+          setStatusBox('offline', 'OFFLINE');
         }
       })
       .catch(() => {
@@ -818,6 +855,7 @@
         statusDot.classList.add('online');
         statusText.textContent = 'Java & Bedrock SMP';
         if (statusMeta) statusMeta.textContent = 'v1.21+';
+        setStatusBox('offline', 'OFFLINE');
       });
   }
 
