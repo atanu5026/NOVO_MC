@@ -3978,7 +3978,10 @@ a.team-social:hover {
 
 @media (max-width: 1024px) {
   .hero {
-    padding-top: calc(var(--nav-height) + 2.5rem);
+    min-height: auto;
+    justify-content: flex-start;
+    padding-top: calc(var(--nav-height) + 2.25rem);
+    padding-bottom: 3.5rem;
   }
   .nav-links,
   .nav-actions .btn {
