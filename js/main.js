@@ -6,7 +6,7 @@
   'use strict';
 
   const SERVER_IP = 'play.novomc.fun';
-  const FORCE_MAINTENANCE = true;
+  const FORCE_MAINTENANCE = false; // Set true to show MAINTENANCE whenever the server is online.
   const VOTE_STORAGE_KEY = 'novomc_votes_v1';
 
   /* ---------- Toast Notification ---------- */
@@ -809,21 +809,38 @@
   };
 
   if (statusDot && statusText) {
-    const applyServerStatus = (online, playersOnline, playersMax, motdText) => {
+    const applyServerStatus = (online, playersOnline = 0, playersMax = 0, motdText = '') => {
       statusDot.classList.remove('online', 'offline');
+      statusText.textContent = 'Java & Bedrock';
+
+      if (statusMeta) statusMeta.textContent = '1.21.11 +';
+
+      // The manual switch only changes the display when the server is actually online.
       if (online) {
-        const isMaintenance = FORCE_MAINTENANCE || motdText.includes('maintenance') || motdText.includes('whitelist');
-        const playersLabel = playersMax ? `${playersOnline} / ${playersMax} Players Online` : `${playersOnline} Players Online`;
+        const isMaintenance =
+          FORCE_MAINTENANCE ||
+          /maintenance|whitelist/i.test(String(motdText || ''));
+
+        const playersLabel = playersMax
+          ? `${playersOnline} / ${playersMax} Players Online`
+          : `${playersOnline} Players Online`;
+
         statusDot.classList.add('online');
-        statusText.textContent = 'Java & Bedrock';
-        if (statusMeta) statusMeta.textContent = '1.21.11 +';
-        if (playersStat) playersStat.textContent = `${playersOnline}`;
+
+        if (playersStat) playersStat.textContent = String(playersOnline);
         if (playersStatLabel) playersStatLabel.textContent = 'Players Online';
-        setStatusBox(isMaintenance ? 'maintenance' : 'online', isMaintenance ? 'MAINTENANCE' : 'ONLINE', playersLabel);
+
+        setStatusBox(
+          isMaintenance ? 'maintenance' : 'online',
+          isMaintenance ? 'MAINTENANCE' : 'ONLINE',
+          playersLabel
+        );
       } else {
         statusDot.classList.add('offline');
-        statusText.textContent = 'Java & Bedrock';
-        if (statusMeta) statusMeta.textContent = '1.21.11 +';
+
+        if (playersStat) playersStat.textContent = '0';
+        if (playersStatLabel) playersStatLabel.textContent = 'Players Online';
+
         setStatusBox('offline', 'OFFLINE', '0 Players Online');
       }
     };
