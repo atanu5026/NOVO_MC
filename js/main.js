@@ -780,6 +780,49 @@
   const statusBox = document.getElementById('server-status-box');
   const statusBoxText = document.getElementById('server-status-text');
   const statusBoxPlayers = document.getElementById('server-status-players');
+  const onlineStaffList = document.getElementById('online-staff-list');
+
+  const STAFF_ROSTER = [
+    { name: 'NOVO_YT', role: 'OWNER', cls: 'staff-owner' },
+    { name: 'N3OYT', role: 'DEVELOPER', cls: 'staff-developer' },
+    { name: 'koala_rated', role: 'Sr. ADMIN', cls: 'staff-sr-admin' },
+  ];
+
+  const updateOnlineStaff = (playerList) => {
+    if (!onlineStaffList) return;
+    const onlineNames = new Set(
+      (playerList || [])
+        .map((p) => (typeof p === 'string' ? p : p.name_clean || p.name_raw || p.name || ''))
+        .filter(Boolean)
+        .map((n) => n.toLowerCase())
+    );
+
+    const activeStaff = STAFF_ROSTER.filter((s) => onlineNames.has(s.name.toLowerCase()));
+    onlineStaffList.innerHTML = '';
+
+    if (!activeStaff.length) {
+      const li = document.createElement('li');
+      li.className = 'online-staff-empty';
+      li.textContent = 'No staff online right now';
+      onlineStaffList.appendChild(li);
+      return;
+    }
+
+    activeStaff.forEach((member) => {
+      const li = document.createElement('li');
+      li.className = `online-staff-item ${member.cls}`;
+      li.innerHTML = `
+        <span class="online-staff-user">
+          <img src="https://mc-heads.net/avatar/${encodeURIComponent(member.name)}/24" alt="${member.name}" class="online-staff-head" loading="lazy">
+          <span class="online-staff-name"></span>
+        </span>
+        <span class="online-staff-role"></span>
+      `;
+      li.querySelector('.online-staff-name').textContent = member.name;
+      li.querySelector('.online-staff-role').textContent = member.role;
+      onlineStaffList.appendChild(li);
+    });
+  };
   const heroLeftStack = document.querySelector('.hero-left-stack');
   const heroStatusPill = document.querySelector('.hero-content .status-pill');
 
@@ -813,7 +856,7 @@
     statusText.textContent = 'Java & Bedrock';
     if (statusMeta) statusMeta.textContent = '1.21.11+';
 
-    const applyServerStatus = (online, playersOnline, playersMax, motdText) => {
+    const applyServerStatus = (online, playersOnline, playersMax, motdText, playerList) => {
       statusDot.classList.remove('online', 'offline');
       if (online) {
         const isMaintenance = FORCE_MAINTENANCE || motdText.includes('maintenance') || motdText.includes('whitelist');
@@ -823,9 +866,11 @@
         if (playersStatLabel) playersStatLabel.textContent = 'Players Online';
         // Status box: FORCE_MAINTENANCE alone decides maintenance
         setStatusBox(FORCE_MAINTENANCE ? 'maintenance' : 'online', FORCE_MAINTENANCE ? 'MAINTENANCE' : 'ONLINE', playersLabel);
+        updateOnlineStaff(playerList);
       } else {
         statusDot.classList.add('offline');
         setStatusBox(FORCE_MAINTENANCE ? 'maintenance' : 'offline', FORCE_MAINTENANCE ? 'MAINTENANCE' : 'OFFLINE', '0 Players Online');
+        updateOnlineStaff([]);
       }
     };
 
@@ -836,7 +881,7 @@
           const data = await res.json();
           if (data && data.online) {
             const motd = (data.motd?.clean || '').toLowerCase();
-            applyServerStatus(true, data.players?.online ?? 0, data.players?.max ?? 0, motd);
+            applyServerStatus(true, data.players?.online ?? 0, data.players?.max ?? 0, motd, data.players?.list || []);
             return;
           }
         }
@@ -850,7 +895,7 @@
           const data2 = await res2.json();
           if (data2 && data2.online) {
             const motd2 = (data2.motd?.clean || []).join(' ').toLowerCase();
-            applyServerStatus(true, data2.players?.online ?? 0, data2.players?.max ?? 0, motd2);
+            applyServerStatus(true, data2.players?.online ?? 0, data2.players?.max ?? 0, motd2, data2.players?.list || []);
             return;
           }
         }
@@ -858,7 +903,7 @@
         // Keep offline state
       }
 
-      applyServerStatus(false, 0, 0, '');
+      applyServerStatus(false, 0, 0, '', []);
     };
 
     checkServerStatus();
