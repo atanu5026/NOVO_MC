@@ -775,7 +775,7 @@
   if (storeFeedList) {
     const loadPurchases = async () => {
       try {
-        const res = await fetch('/api/purchases');
+        const res = await fetch('https://novo-linker.onrender.com/purchases');
         if (!res.ok) return;
         const data = await res.json();
         const items = Array.isArray(data?.purchases) ? data.purchases : [];
