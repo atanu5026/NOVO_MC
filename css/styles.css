@@ -3073,11 +3073,91 @@ a.team-social:hover {
    Store Page Styles (Ranks = Red on Hover, Keys = Gold on Hover)
    ============================================================ */
 
+.store-layout {
+  display: grid;
+  grid-template-columns: 1fr 310px;
+  gap: 1.75rem;
+  align-items: start;
+}
+
 .store-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 1.75rem;
   align-items: stretch;
+}
+
+.store-feed-card {
+  padding: 1.5rem 1.35rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.store-feed-title {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.store-feed-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.store-feed-empty {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  padding: 0.5rem 0;
+}
+
+.store-feed-item {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.6rem 0.75rem;
+  background: rgba(0, 0, 0, 0.52);
+  border: 1px solid rgba(56, 189, 248, 0.2);
+}
+
+.store-feed-head {
+  width: 26px;
+  height: 26px;
+  flex-shrink: 0;
+  image-rendering: pixelated;
+}
+
+.store-feed-info {
+  min-width: 0;
+  flex: 1;
+}
+
+.store-feed-buyer {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.store-feed-product {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--blue-300);
+}
+
+@media (max-width: 1080px) {
+  .store-layout {
+    grid-template-columns: 1fr;
+  }
 }
 
 .store-card {
