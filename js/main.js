@@ -656,7 +656,7 @@
   if (ltDays && ltHours && ltMins && ltSecs) {
     const targetTime = new Date('2026-12-24T21:30:00+05:30').getTime();
     const pad = (n) => String(Math.max(0, n)).padStart(2, '0');
-    const timerWrap = document.querySelector('.hero-left-stack');
+    const timerWrap = document.querySelector('.hero-timer-card');
     let timerId = null;
 
     const updateTimer = () => {
