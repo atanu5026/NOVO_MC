@@ -770,50 +770,6 @@
     });
   }
 
-  /* ---------- Live Store Recent Purchases Feed (store.html) ---------- */
-  const storeFeedList = document.getElementById('store-feed-list');
-  if (storeFeedList) {
-    const loadPurchases = async () => {
-      try {
-        const res = await fetch('https://novo-linker.onrender.com/purchases');
-        if (!res.ok) return;
-        const data = await res.json();
-        const items = Array.isArray(data?.purchases) ? data.purchases : [];
-        storeFeedList.innerHTML = '';
-
-        if (!items.length) {
-          const li = document.createElement('li');
-          li.className = 'store-feed-empty';
-          li.textContent = 'No recent purchases yet';
-          storeFeedList.appendChild(li);
-          return;
-        }
-
-        items.slice(0, 8).forEach((entry) => {
-          const buyer = String(entry.buyer || 'Player');
-          const item = String(entry.item || 'Store Item');
-          const li = document.createElement('li');
-          li.className = 'store-feed-item';
-          li.innerHTML = `
-            <img src="https://mc-heads.net/avatar/${encodeURIComponent(buyer)}/28" alt="${buyer}" class="store-feed-head" loading="lazy">
-            <div class="store-feed-info">
-              <span class="store-feed-buyer"></span>
-              <span class="store-feed-product"></span>
-            </div>
-          `;
-          li.querySelector('.store-feed-buyer').textContent = buyer;
-          li.querySelector('.store-feed-product').textContent = `Bought ${item}`;
-          storeFeedList.appendChild(li);
-        });
-      } catch {
-        // Keep waiting state if API is not configured yet
-      }
-    };
-
-    loadPurchases();
-    setInterval(loadPurchases, 30000);
-  }
-
   /* ---------- Live Server Status Check ---------- */
   const statusDot = document.getElementById('status-dot');
   const statusText = document.getElementById('status-text');
