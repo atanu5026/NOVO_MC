@@ -1225,6 +1225,108 @@ button {
   border-top-color: rgba(234, 179, 8, 0.22);
 }
 
+/* Online Staff Box (Left Side Hero) */
+.online-staff-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: 0.35rem;
+}
+
+.online-staff-empty {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  padding: 0.35rem 0;
+}
+
+.online-staff-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  padding: 0.48rem 0.65rem;
+  background: rgba(0, 0, 0, 0.55);
+  border: 1px solid rgba(148, 163, 184, 0.25);
+}
+
+.online-staff-user {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-width: 0;
+}
+
+.online-staff-head {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  image-rendering: pixelated;
+}
+
+.online-staff-name {
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.online-staff-role {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.16rem 0.45rem;
+  flex-shrink: 0;
+}
+
+/* Owner — Yellow Glow */
+.online-staff-item.staff-owner {
+  border-color: rgba(250, 204, 21, 0.62);
+  box-shadow: 0 0 16px rgba(250, 204, 21, 0.26);
+}
+.online-staff-item.staff-owner .online-staff-name {
+  color: #fef08a;
+}
+.online-staff-item.staff-owner .online-staff-role {
+  background: rgba(250, 204, 21, 0.16);
+  border: 1px solid rgba(253, 224, 71, 0.65);
+  color: #fef08a;
+}
+
+/* Developer — Purple Glow */
+.online-staff-item.staff-developer {
+  border-color: rgba(167, 139, 250, 0.65);
+  box-shadow: 0 0 16px rgba(139, 92, 246, 0.28);
+}
+.online-staff-item.staff-developer .online-staff-name {
+  color: #ddd6fe;
+}
+.online-staff-item.staff-developer .online-staff-role {
+  background: rgba(139, 92, 246, 0.18);
+  border: 1px solid rgba(196, 181, 253, 0.65);
+  color: #ddd6fe;
+}
+
+/* Sr. Admin — Red Glow */
+.online-staff-item.staff-sr-admin {
+  border-color: rgba(239, 68, 68, 0.65);
+  box-shadow: 0 0 16px rgba(239, 68, 68, 0.28);
+}
+.online-staff-item.staff-sr-admin .online-staff-name {
+  color: #fecaca;
+}
+.online-staff-item.staff-sr-admin .online-staff-role {
+  background: rgba(239, 68, 68, 0.18);
+  border: 1px solid rgba(248, 113, 113, 0.65);
+  color: #fecaca;
+}
+
 .server-status-label {
   font-family: var(--font-mono);
   font-size: 0.76rem;
