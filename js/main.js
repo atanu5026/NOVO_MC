@@ -782,6 +782,7 @@
   const statusBoxPlayers = document.getElementById('server-status-players');
   const onlineStaffList = document.getElementById('online-staff-list');
 
+  //SERVER ME KON ONLINE HAIN DIKHAYEGA
   const STAFF_ROSTER = [
     { name: 'NOVO_YT', role: 'OWNER', cls: 'staff-owner' },
     { name: 'N30YT', role: 'DEVELOPER', cls: 'staff-developer' },
