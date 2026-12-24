@@ -152,8 +152,20 @@
     <!-- Store Categories: Ranks (Left) & Crates (Right) -->
     <section class="section store-direct-section" id="store-categories">
       <div class="container">
-        <div class="ranks-top-bar">
-          <a href="/" class="btn btn-glass btn-sm">← Back Home</a>
+        <div class="store-top-row">
+          <div class="ranks-top-bar">
+            <a href="/" class="btn btn-glass btn-sm">← Back Home</a>
+          </div>
+          <aside class="glass-card store-feed-card reveal" aria-label="Recent Purchases">
+            <div class="hero-event-head">
+              <span class="hero-event-dot" aria-hidden="true"></span>
+              <span class="hero-event-eyebrow">Live Store Feed</span>
+            </div>
+            <h3 class="store-feed-title">Recent Purchases</h3>
+            <ul class="store-feed-list" id="store-feed-list">
+              <li class="store-feed-empty">Waiting for purchases...</li>
+            </ul>
+          </aside>
         </div>
 
         <div class="section-header reveal">
@@ -164,8 +176,7 @@
           </p>
         </div>
 
-        <div class="store-layout">
-          <div class="store-grid">
+        <div class="store-grid">
           <!-- Left Column: RANKS (Red on hover, permanent on mobile) -->
           <article class="glass-card store-card store-card-ranks reveal">
             <canvas class="card-particles" data-particles="red" aria-hidden="true"></canvas>
@@ -416,19 +427,6 @@
               </svg>
             </a>
           </article>
-          </div>
-
-          <!-- Right Sidebar: Live Recent Purchases Feed -->
-          <aside class="glass-card store-feed-card reveal" aria-label="Recent Purchases">
-            <div class="hero-event-head">
-              <span class="hero-event-dot" aria-hidden="true"></span>
-              <span class="hero-event-eyebrow">Live Store Feed</span>
-            </div>
-            <h3 class="store-feed-title">Recent Purchases</h3>
-            <ul class="store-feed-list" id="store-feed-list">
-              <li class="store-feed-empty">Waiting for purchases...</li>
-            </ul>
-          </aside>
         </div>
       </div>
     </section>
