@@ -784,7 +784,7 @@
 
   const STAFF_ROSTER = [
     { name: 'NOVO_YT', role: 'OWNER', cls: 'staff-owner' },
-    { name: 'N3OYT', role: 'DEVELOPER', cls: 'staff-developer' },
+    { name: 'N30YT', role: 'DEVELOPER', cls: 'staff-developer' },
     { name: 'koala_rated', role: 'Sr. ADMIN', cls: 'staff-sr-admin' },
   ];
 
