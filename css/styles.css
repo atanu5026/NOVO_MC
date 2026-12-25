@@ -4242,13 +4242,26 @@ a.team-social:hover {
   max-width: 92vw;
   max-height: 90vh;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
+  gap: 0.85rem;
+}
+
+.event-popup-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #fef08a;
+  text-align: center;
+  text-shadow: 0 0 18px rgba(250, 204, 21, 0.55);
 }
 
 .event-popup-img {
   max-width: 100%;
-  max-height: 88vh;
+  max-height: 80vh;
   width: auto;
   height: auto;
   border: 2px solid rgba(250, 204, 21, 0.7);
