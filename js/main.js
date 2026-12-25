@@ -827,6 +827,7 @@
     { name: 'N30YT', role: 'DEVELOPER', cls: 'staff-developer' },
     { name: 'koala_rated', role: 'ADMIN', cls: 'staff-sr-admin' },
     { name: '.toxicgod2004', role: 'MANAGER', cls: 'staff-sr-admin' },
+    { name: '.Hamburger_Pro_', role: 'MOD', cls: 'staff-sr-admin' },
   ];
 
   const updateOnlineStaff = (playerList) => {
