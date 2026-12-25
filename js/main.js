@@ -791,14 +791,14 @@
   if (visitorCountEl) {
     const visitedKey = 'novomc_visited_session';
     const endpoint = sessionStorage.getItem(visitedKey)
-      ? 'https://api.counterapi.dev/v1/novomc-fun/visits'
-      : 'https://api.counterapi.dev/v1/novomc-fun/visits/up';
+      ? 'https://abacus.jasoncameron.dev/get/novomc-fun/visits'
+      : 'https://abacus.jasoncameron.dev/hit/novomc-fun/visits';
 
     fetch(endpoint)
       .then((res) => (res.ok ? res.json() : null))
       .then((data) => {
-        if (data && typeof data.count === 'number') {
-          visitorCountEl.textContent = data.count.toLocaleString();
+        if (data && typeof data.value === 'number') {
+          visitorCountEl.textContent = data.value.toLocaleString();
           sessionStorage.setItem(visitedKey, '1');
         } else {
           visitorCountEl.textContent = '1+';
