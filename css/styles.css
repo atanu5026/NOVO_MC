@@ -1290,9 +1290,11 @@ button {
   border-color: rgba(250, 204, 21, 0.62);
   box-shadow: 0 0 16px rgba(250, 204, 21, 0.26);
 }
+
 .online-staff-item.staff-owner .online-staff-name {
   color: #fef08a;
 }
+
 .online-staff-item.staff-owner .online-staff-role {
   background: rgba(250, 204, 21, 0.16);
   border: 1px solid rgba(253, 224, 71, 0.65);
@@ -1304,9 +1306,11 @@ button {
   border-color: rgba(167, 139, 250, 0.65);
   box-shadow: 0 0 16px rgba(139, 92, 246, 0.28);
 }
+
 .online-staff-item.staff-developer .online-staff-name {
   color: #ddd6fe;
 }
+
 .online-staff-item.staff-developer .online-staff-role {
   background: rgba(139, 92, 246, 0.18);
   border: 1px solid rgba(196, 181, 253, 0.65);
@@ -1318,9 +1322,11 @@ button {
   border-color: rgba(239, 68, 68, 0.65);
   box-shadow: 0 0 16px rgba(239, 68, 68, 0.28);
 }
+
 .online-staff-item.staff-sr-admin .online-staff-name {
   color: #fecaca;
 }
+
 .online-staff-item.staff-sr-admin .online-staff-role {
   background: rgba(239, 68, 68, 0.18);
   border: 1px solid rgba(248, 113, 113, 0.65);
@@ -3163,6 +3169,7 @@ a.team-social:hover {
     flex-wrap: wrap;
     align-items: flex-start;
   }
+
   .store-feed-card {
     width: 270px;
     margin-left: auto;
@@ -4212,6 +4219,62 @@ a.team-social:hover {
   .leaderboard-grid {
     grid-template-columns: 1fr;
   }
+}
+
+/* Fullscreen Event Popup */
+.event-popup {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  background: rgba(0, 0, 0, 0.92);
+  backdrop-filter: blur(14px);
+}
+
+.event-popup.open {
+  display: flex;
+}
+
+.event-popup-inner {
+  max-width: 92vw;
+  max-height: 90vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.event-popup-img {
+  max-width: 100%;
+  max-height: 88vh;
+  width: auto;
+  height: auto;
+  border: 2px solid rgba(250, 204, 21, 0.7);
+  box-shadow: 0 0 48px rgba(250, 204, 21, 0.35), 0 24px 60px rgba(0, 0, 0, 0.9);
+}
+
+.event-popup-close {
+  position: fixed;
+  top: 1.25rem;
+  right: 1.25rem;
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  background: rgba(4, 10, 20, 0.9);
+  border: 1px solid rgba(250, 204, 21, 0.65);
+  color: #fef08a;
+  font-size: 1.75rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.event-popup-close:hover {
+  background: rgba(250, 204, 21, 0.22);
+  transform: scale(1.06);
 }
 
 /* ============================================================

@@ -7,6 +7,7 @@
 
   const SERVER_IP = 'play.novomc.fun';
   const FORCE_MAINTENANCE = false;
+  const SHOW_EVENT_POPUP = true; // Set to false to hide the fullscreen popup
   const VOTE_STORAGE_KEY = 'novomc_votes_v1';
 
   /* ---------- Toast Notification ---------- */
@@ -767,6 +768,21 @@
       if (e.key === 'Escape') closeLightbox();
       if (e.key === 'ArrowLeft') showSlide(currentIdx - 1);
       if (e.key === 'ArrowRight') showSlide(currentIdx + 1);
+    });
+  }
+
+  /* ---------- Fullscreen Event Popup ---------- */
+  const eventPopup = document.getElementById('event-popup');
+  const eventPopupClose = document.getElementById('event-popup-close');
+  if (eventPopup && SHOW_EVENT_POPUP) {
+    eventPopup.classList.add('open');
+    const closeEventPopup = () => eventPopup.classList.remove('open');
+    if (eventPopupClose) eventPopupClose.addEventListener('click', closeEventPopup);
+    eventPopup.addEventListener('click', (e) => {
+      if (e.target === eventPopup) closeEventPopup();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && eventPopup.classList.contains('open')) closeEventPopup();
     });
   }
 
