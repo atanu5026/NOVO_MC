@@ -770,6 +770,29 @@
     });
   }
 
+  /* ---------- Website Visitor Counter ---------- */
+  const visitorCountEl = document.getElementById('visitor-count');
+  if (visitorCountEl) {
+    const visitedKey = 'novomc_visited_session';
+    const endpoint = sessionStorage.getItem(visitedKey)
+      ? 'https://api.counterapi.dev/v1/novomc-fun/visits'
+      : 'https://api.counterapi.dev/v1/novomc-fun/visits/up';
+
+    fetch(endpoint)
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (data && typeof data.count === 'number') {
+          visitorCountEl.textContent = data.count.toLocaleString();
+          sessionStorage.setItem(visitedKey, '1');
+        } else {
+          visitorCountEl.textContent = '1+';
+        }
+      })
+      .catch(() => {
+        visitorCountEl.textContent = '1+';
+      });
+  }
+
   /* ---------- Live Server Status Check ---------- */
   const statusDot = document.getElementById('status-dot');
   const statusText = document.getElementById('status-text');
