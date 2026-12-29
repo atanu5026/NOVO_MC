@@ -828,6 +828,7 @@
     { name: 'koala_rated', role: 'ADMIN', cls: 'staff-sr-admin' },
     { name: '.toxicgod2004', role: 'MANAGER', cls: 'staff-sr-admin' },
     { name: 'Hamburger_Pro_', role: 'MOD', cls: 'staff-sr-admin' },
+    { name: '.VAIBHAV_XD_YT', role: 'JR. ADMIN', cls: 'staff-lime' },
   ];
 
   const updateOnlineStaff = (playerList) => {
