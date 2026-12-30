@@ -6,7 +6,7 @@
   'use strict';
 
   const SERVER_IP = 'play.novomc.fun';
-  const FORCE_MAINTENANCE = false;
+  const FORCE_MAINTENANCE = true;
   const SHOW_EVENT_POPUP = true; // Set to false to hide the fullscreen popup
   const VOTE_STORAGE_KEY = 'novomc_votes_v1';
 
