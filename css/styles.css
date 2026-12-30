@@ -4304,6 +4304,80 @@ a.team-social:hover {
   transform: scale(1.06);
 }
 
+/* NOVO Launcher Page */
+.launcher-preview-card {
+  width: min(680px, 100%);
+  padding: 0;
+  text-align: left;
+}
+
+.launcher-preview-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.7rem 1rem;
+  background: rgba(0, 0, 0, 0.55);
+  border-bottom: 1px solid rgba(56, 189, 248, 0.2);
+}
+
+.lp-dot {
+  width: 8px;
+  height: 8px;
+  background: rgba(56, 189, 248, 0.55);
+}
+
+.lp-title {
+  margin-left: 0.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--blue-200);
+  letter-spacing: 0.08em;
+}
+
+.launcher-preview-body {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  padding: 1.25rem;
+}
+
+.lp-stat span {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.lp-stat strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  color: var(--text-primary);
+  margin-top: 0.2rem;
+}
+
+.launcher-perf-card {
+  padding: 2rem 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.launcher-perf-num {
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 3.6vw, 2.5rem);
+  font-weight: 700;
+  color: var(--blue-200);
+  text-shadow: 0 0 22px rgba(56, 189, 248, 0.45);
+}
+
+@media (max-width: 768px) {
+  .launcher-preview-body {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* ============================================================
    Footer
    ============================================================ */

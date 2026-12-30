@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NOVO Launcher — Your Minecraft. Your Way. Your Performance.</title>
+  <meta name="description" content="Meet NOVO Launcher — a powerful, lightweight and performance-focused Minecraft launcher built to deliver smoother gameplay, higher FPS, CurseForge & Modrinth integration, and multiple instances.">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" type="image/png" href="assets/novomc-n.png">
+  <link rel="apple-touch-icon" href="assets/novomc-n.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css?v=2">
+</head>
+<body>
+  <div class="ambient-layer" aria-hidden="true">
+    <div class="ambient-grid"></div>
+    <div class="ambient-orb orb-1"></div>
+    <div class="ambient-orb orb-2"></div>
+    <div class="ambient-orb orb-3"></div>
+    <canvas id="particles-canvas"></canvas>
+  </div>
+
+  <header class="navbar-wrap">
+    <nav class="navbar" id="navbar" aria-label="Primary navigation">
+      <a href="/" class="nav-brand" aria-label="NOVO MC Home">
+        <img src="assets/novomc-n.png" alt="NOVO MC" class="nav-brand-img">
+        <span class="nav-brand-text">NOVO <span>MC</span></span>
+      </a>
+
+      <ul class="nav-links">
+        <li>
+          <a href="/" class="nav-link nav-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+              <polyline points="9 22 9 12 15 12 15 22"/>
+            </svg>
+            HOME
+          </a>
+        </li>
+        <li>
+          <a href="/store" class="nav-link nav-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+              <line x1="3" y1="6" x2="21" y2="6"/>
+              <path d="M16 10a4 4 0 0 1-8 0"/>
+            </svg>
+            STORE
+          </a>
+        </li>
+        <li>
+          <a href="/vote" class="nav-link nav-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+            </svg>
+            VOTE
+          </a>
+        </li>
+        <li>
+          <a href="/gallery" class="nav-link nav-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+              <circle cx="8.5" cy="8.5" r="1.5"/>
+              <polyline points="21 15 16 10 5 21"/>
+            </svg>
+            GALLERY
+          </a>
+        </li>
+        <li>
+          <a href="/leaderboard" class="nav-link nav-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/>
+              <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/>
+              <path d="M4 22h16"/>
+              <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/>
+              <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/>
+              <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>
+            </svg>
+            LEADERBOARD
+          </a>
+        </li>
+        <li>
+          <a href="/launcher" class="nav-link nav-btn active">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/>
+              <path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/>
+            </svg>
+            NOVO LAUNCHER
+          </a>
+        </li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="/staff" class="btn btn-glass btn-sm">Staff Apply</a>
+        <a href="/#join" class="btn btn-primary btn-sm">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="5 3 19 12 5 21 5 3"/>
+          </svg>
+          Join Us!
+        </a>
+        <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="3" y1="7" x2="21" y2="7"/>
+            <line x1="3" y1="12" x2="21" y2="12"/>
+            <line x1="3" y1="17" x2="21" y2="17"/>
+          </svg>
+        </button>
+      </div>
+    </nav>
+
+    <div class="mobile-menu" id="mobile-menu" aria-label="Mobile navigation">
+      <a href="/" class="nav-link nav-btn">HOME</a>
+      <a href="/store" class="nav-link nav-btn">STORE</a>
+      <a href="/vote" class="nav-link nav-btn">VOTE</a>
+      <a href="/gallery" class="nav-link nav-btn">GALLERY</a>
+      <a href="/leaderboard" class="nav-link nav-btn">LEADERBOARD</a>
+      <a href="/launcher" class="nav-link nav-btn active">NOVO LAUNCHER</a>
+      <a href="/staff" class="btn btn-glass">Staff Apply</a>
+      <a href="/#join" class="btn btn-primary">Join Us!</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. Main Hero Section -->
+    <section class="hero launcher-hero">
+      <div class="hero-bg" aria-hidden="true">
+        <img src="assets/hero-bg.jpg" alt="" class="hero-bg-img">
+        <div class="hero-bg-overlay"></div>
+      </div>
+
+      <div class="hero-content">
+        <span class="section-eyebrow reveal"><span class="dot"></span> Built for Performance. Designed for Players.</span>
+        <h1 class="hero-title reveal reveal-delay-1">
+          YOUR MINECRAFT. YOUR WAY.<br>
+          <span class="neon-text">YOUR PERFORMANCE.</span>
+        </h1>
+        <p class="hero-desc reveal reveal-delay-2">
+          Meet NOVO Launcher — a powerful, lightweight and performance-focused Minecraft launcher built to deliver smoother gameplay, higher FPS, and complete control over your Minecraft experience. Whether you love competitive PvP, survival, modded gameplay or stunning shaders, NOVO Launcher has everything you need in one place.
+        </p>
+
+        <div class="hero-actions reveal reveal-delay-3">
+          <a href="#download" class="btn btn-primary">Download NOVO Launcher</a>
+          <a href="#open-source" class="btn btn-glass">View on GitHub</a>
+          <a href="#launcher-features" class="btn btn-glass">Explore Features</a>
+        </div>
+
+        <div class="glass-card launcher-preview-card reveal reveal-delay-4">
+          <div class="launcher-preview-bar">
+            <span class="lp-dot"></span><span class="lp-dot"></span><span class="lp-dot"></span>
+            <span class="lp-title">NOVO LAUNCHER • v1.21.11+</span>
+          </div>
+          <div class="launcher-preview-body">
+            <div class="lp-stat"><span>Instance</span><strong>NOVO SMP (1.21.11)</strong></div>
+            <div class="lp-stat"><span>FPS Engine</span><strong>Pre-Installed Optimization</strong></div>
+            <div class="lp-stat"><span>Integrations</span><strong>CurseForge &amp; Modrinth</strong></div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-flare" aria-hidden="true"></div>
+    </section>
+
+    <!-- 2. Performance That Speaks -->
+    <section class="section" id="performance">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow"><span class="dot"></span> Performance That Speaks</span>
+          <h2 class="section-title">MORE FPS. LESS LAG. <span class="accent">BETTER GAMEPLAY.</span></h2>
+          <p class="section-subtitle">
+            NOVO Launcher is optimized to help you get the most out of your PC with pre-configured FPS optimization mods and performance-focused configurations.
+          </p>
+        </div>
+
+        <div class="leaderboard-grid">
+          <article class="glass-card launcher-perf-card reveal">
+            <span class="rank-box-tag">Vanilla</span>
+            <div class="launcher-perf-num">300–400 FPS</div>
+            <p class="store-desc">Vanilla Minecraft (reported performance)</p>
+          </article>
+          <article class="glass-card launcher-perf-card reveal reveal-delay-1">
+            <span class="rank-box-tag">Shaders</span>
+            <div class="launcher-perf-num">200+ FPS</div>
+            <p class="store-desc">Minecraft with compatible shaders (reported performance)</p>
+          </article>
+          <article class="glass-card launcher-perf-card reveal reveal-delay-2">
+            <span class="rank-box-tag">Out of the Box</span>
+            <div class="launcher-perf-num">Pre-Installed</div>
+            <p class="store-desc">Pre-installed FPS Mods — performance optimization right out of the box.</p>
+          </article>
+        </div>
+
+        <div class="glass-card support-card reveal" style="margin-top: 1.75rem; padding: 1.5rem;">
+          <p class="section-subtitle" style="margin-bottom: 0.75rem;">
+            <strong>Supported Shaders:</strong> Super Vanilla • Super Duper Vanilla • BSL Shaders
+          </p>
+          <p class="store-item-meta">
+            Actual FPS depends on hardware, Minecraft version, resolution, settings, and background applications. Performance figures are illustrative benchmarks, not guaranteed results.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <div class="neon-divider" aria-hidden="true"></div>
+
+    <!-- 3. Everything You Need. One Launcher. -->
+    <section class="section" id="launcher-features">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow"><span class="dot"></span> Everything You Need. One Launcher.</span>
+          <h2 class="section-title">Powerful Features. <span class="accent">Simple Experience.</span></h2>
+        </div>
+
+        <div class="rules-grid">
+          <article class="glass-card rule-card reveal">
+            <span class="rank-box-tag">01</span>
+            <h3 class="rule-title">Performance Optimized</h3>
+            <p class="store-desc">Get started with pre-packed FPS-boosting mods and optimized configurations. Enjoy a smoother Minecraft experience without manually configuring everything.</p>
+          </article>
+          <article class="glass-card rule-card reveal reveal-delay-1">
+            <span class="rank-box-tag">02</span>
+            <h3 class="rule-title">CurseForge Integration</h3>
+            <p class="store-desc">Explore and install your favourite mods directly from CurseForge without leaving NOVO Launcher.</p>
+          </article>
+          <article class="glass-card rule-card reveal">
+            <span class="rank-box-tag">03</span>
+            <h3 class="rule-title">Modrinth Integration</h3>
+            <p class="store-desc">Discover thousands of community-created mods through Modrinth and install them directly into your Minecraft instances.</p>
+          </article>
+          <article class="glass-card rule-card reveal reveal-delay-1">
+            <span class="rank-box-tag">04</span>
+            <h3 class="rule-title">Multiple Instances</h3>
+            <p class="store-desc">Create and manage separate Minecraft instances. Keep different modpacks, versions and configurations organized without interfering with each other.</p>
+          </article>
+          <article class="glass-card rule-card reveal">
+            <span class="rank-box-tag">05</span>
+            <h3 class="rule-title">Official Microsoft Account Support</h3>
+            <p class="store-desc">Log in using your official Minecraft account and access your purchased Minecraft Java Edition.</p>
+          </article>
+          <article class="glass-card rule-card reveal reveal-delay-1">
+            <span class="rank-box-tag">06</span>
+            <h3 class="rule-title">Premium Server Compatible</h3>
+            <p class="store-desc">Play on premium-mode Minecraft servers using your authenticated official Minecraft account.</p>
+          </article>
+          <article class="glass-card rule-card reveal">
+            <span class="rank-box-tag">07</span>
+            <h3 class="rule-title">Easy Mod Management</h3>
+            <p class="store-desc">Install, manage and organize your mods without manually moving files between folders.</p>
+          </article>
+          <article class="glass-card rule-card reveal reveal-delay-1">
+            <span class="rank-box-tag">08</span>
+            <h3 class="rule-title">Simple &amp; Fast Experience</h3>
+            <p class="store-desc">A clean, intuitive interface designed to make launching Minecraft quick and hassle-free.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <div class="neon-divider" aria-hidden="true"></div>
+
+    <!-- 4. One Launcher. Endless Possibilities. -->
+    <section class="section" id="possibilities">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow"><span class="dot"></span> Endless Possibilities</span>
+          <h2 class="section-title">One Launcher. <span class="accent">Endless Possibilities.</span></h2>
+        </div>
+
+        <div class="ranks-box-grid">
+          <div class="glass-card rank-box-card reveal"><span class="rank-box-tag">Mode 01</span><h3 class="rank-box-name">Competitive PvP</h3></div>
+          <div class="glass-card rank-box-card reveal reveal-delay-1"><span class="rank-box-tag">Mode 02</span><h3 class="rank-box-name">Vanilla Survival</h3></div>
+          <div class="glass-card rank-box-card reveal reveal-delay-2"><span class="rank-box-tag">Mode 03</span><h3 class="rank-box-name">Modded Minecraft</h3></div>
+          <div class="glass-card rank-box-card reveal"><span class="rank-box-tag">Mode 04</span><h3 class="rank-box-name">Shader Experience</h3></div>
+          <div class="glass-card rank-box-card reveal reveal-delay-1"><span class="rank-box-tag">Mode 05</span><h3 class="rank-box-name">Custom Modpacks</h3></div>
+          <div class="glass-card rank-box-card reveal reveal-delay-2"><span class="rank-box-tag">Mode 06</span><h3 class="rank-box-name">Multiple Versions</h3></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="neon-divider" aria-hidden="true"></div>
+
+    <!-- 5. How It Works -->
+    <section class="section" id="how-it-works">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow"><span class="dot"></span> How It Works</span>
+          <h2 class="section-title">GET STARTED IN <span class="accent">THREE SIMPLE STEPS</span></h2>
+        </div>
+
+        <div class="leaderboard-grid">
+          <article class="glass-card rule-card reveal">
+            <span class="rank-box-tag">STEP 01 — Download</span>
+            <h3 class="rule-title">Download</h3>
+            <p class="store-desc">Download NOVO Launcher directly from the official GitHub release.</p>
+          </article>
+          <article class="glass-card rule-card reveal reveal-delay-1">
+            <span class="rank-box-tag">STEP 02 — Set Up</span>
+            <h3 class="rule-title">Set Up</h3>
+            <p class="store-desc">Log in with your official Minecraft account, configure your instance and install the mods you want.</p>
+          </article>
+          <article class="glass-card rule-card reveal reveal-delay-2">
+            <span class="rank-box-tag">STEP 03 — PLAY</span>
+            <h3 class="rule-title">PLAY</h3>
+            <p class="store-desc">Launch Minecraft and enjoy your experience with NOVO.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <div class="neon-divider" aria-hidden="true"></div>
+
+    <!-- 6. Open Source. Community Driven. -->
+    <section class="section" id="open-source">
+      <div class="container">
+        <div class="glass-card support-card reveal">
+          <span class="section-eyebrow"><span class="dot"></span> Open Source. Community Driven.</span>
+          <h2 class="section-title">BUILT FOR THE <span class="accent">MINECRAFT COMMUNITY.</span></h2>
+          <p class="section-subtitle support-desc">
+            NOVO Launcher is available on GitHub. Explore the project, check out updates, report bugs and contribute to making the launcher better.
+          </p>
+          <div class="support-actions">
+            <a href="https://github.com/atanu5026/NOVO_MC" target="_blank" rel="noopener" class="btn btn-primary">View Source Code</a>
+            <a href="https://github.com/atanu5026/NOVO_MC/releases" target="_blank" rel="noopener" class="btn btn-glass">Latest Releases</a>
+            <a href="https://github.com/atanu5026/NOVO_MC/issues" target="_blank" rel="noopener" class="btn btn-glass">Report an Issue</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="neon-divider" aria-hidden="true"></div>
+
+    <!-- 7. Final Download Section -->
+    <section class="section" id="download">
+      <div class="container">
+        <div class="glass-card support-card reveal">
+          <span class="section-eyebrow"><span class="dot"></span> Ready to Launch</span>
+          <h2 class="section-title">READY TO EXPERIENCE <span class="accent">MINECRAFT DIFFERENTLY?</span></h2>
+          <p class="section-subtitle support-desc">
+            Your next Minecraft adventure starts here. Download NOVO Launcher and experience performance, flexibility and convenience in one place.
+          </p>
+          <div class="support-actions" style="margin-bottom: 1.5rem;">
+            <a href="https://github.com/atanu5026/NOVO_MC/releases" target="_blank" rel="noopener" class="btn btn-primary">
+              DOWNLOAD NOVO LAUNCHER
+            </a>
+          </div>
+          <p class="store-item-meta">
+            Available for: Windows • Version: Latest Release • Platform: Windows • Source: GitHub
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 8. Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <img src="assets/novomc-n.png" alt="NOVO LAUNCHER">
+          <div>
+            <span class="footer-brand-name">NOVO <span>LAUNCHER</span></span>
+            <span class="footer-brand-sub">Built for players. Powered by performance.</span>
+          </div>
+        </div>
+
+        <nav class="footer-links" aria-label="Footer links">
+          <a href="/">Explore NOVO MC</a>
+          <a href="https://discord.gg/npFn2Q5Yk8" target="_blank" rel="noopener">Discord</a>
+          <a href="https://github.com/atanu5026/NOVO_MC" target="_blank" rel="noopener">GitHub</a>
+          <a href="/#support">Support</a>
+        </nav>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 NOVO MC. All Rights Reserved.</span>
+        <span>Minecraft is a trademark of Mojang Studios. NOVO Launcher is an independent community project and is not affiliated with, endorsed by, or associated with Mojang Studios or Microsoft.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js" defer></script>
+  <script src="js/main.js?v=2" defer></script>
+</body>
+</html>
